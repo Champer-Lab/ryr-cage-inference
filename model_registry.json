@@ -1,0 +1,180 @@
+[
+  {
+    "id": "M1ER",
+    "name": "simple model",
+    "kind": "simple",
+    "status": "frozen",
+    "source": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M1ER",
+    "model_dir": "models/M1ER",
+    "chain_dir": "models/M1ER/results/M1ER",
+    "settings": [
+      "settings_0.json",
+      "settings_1.json",
+      "settings_2.json"
+    ],
+    "chains": [
+      {
+        "original": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M1ER/results/M1ER/chain_0.npz",
+        "sha256": "79e70446cdb31a10fc070c1b2afceb9be65e2baf6e97f0d684a7882298304bd0"
+      },
+      {
+        "original": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M1ER/results/M1ER/chain_1.npz",
+        "sha256": "3b949929fe706ee4f6ad9d176795c885286a723bb64e8c8f21ce5adf1aca8008"
+      },
+      {
+        "original": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M1ER/results/M1ER/chain_2.npz",
+        "sha256": "0bdd3157a3f50b5a8172593f8e26ffb7bbfb7972d705609bd6ba1d48a4baac59"
+      }
+    ],
+    "evidence_dir": "evidence/M1ER",
+    "evidence_source": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/evidence/M1ER",
+    "predictive_source": {
+      "path": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/report/simulations/M1ER.npz",
+      "sha256": "bccdfa6502b9afaee2c1b5fd955e60a453d07ee9176fed58f1fa002d7e431b1d"
+    }
+  },
+  {
+    "id": "M2ER",
+    "name": "G0 separate model",
+    "kind": "g0",
+    "status": "frozen",
+    "source": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER",
+    "model_dir": "models/M2ER",
+    "chain_dir": "models/M2ER/results/M2ER",
+    "settings": [
+      "settings_chain_0.json",
+      "settings_chain_1.json",
+      "settings_chain_2.json"
+    ],
+    "chains": [
+      {
+        "original": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_0.npz",
+        "sha256": "56ebf9fc3137ffd14ff459f20e1d95635e4da879427d31f4ef1102a906d1f1ac"
+      },
+      {
+        "original": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_1.npz",
+        "sha256": "b3ecfa52ebe763a9e4b4c07f6cb059168fd8cf15990f29baafc729ff154b4b62"
+      },
+      {
+        "original": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_2.npz",
+        "sha256": "6a6690ae02d3b32fd7a157382a6151069948db945a676bfe765598429672992f"
+      }
+    ],
+    "evidence_dir": "evidence/M2ER",
+    "evidence_source": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/evidence/M2ER",
+    "predictive_source": {
+      "path": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/report/simulations/M2ER.npz",
+      "sha256": "382136ee9db3358123b8f05f4205acbb92f52d6c385b3c1632df17865bae2882"
+    }
+  },
+  {
+    "id": "Bdom",
+    "name": "Bdom model",
+    "kind": "background",
+    "status": "frozen",
+    "source": "original-cluster/current_pf/Bdom_node1_20h_20261209",
+    "model_dir": "models/Bdom",
+    "chain_dir": "models/Bdom/results/Bdom",
+    "evidence_dir": "evidence/Bdom",
+    "priors": [
+      {
+        "parameter": "Cas9_C_per_copy_fitness",
+        "distribution": "log-uniform(0.25, 4.0)",
+        "lower": 0.25,
+        "upper": 4.0
+      },
+      {
+        "parameter": "gRNA_D_per_copy_fitness",
+        "distribution": "log-uniform(0.25, 4.0)",
+        "lower": 0.25,
+        "upper": 4.0
+      },
+      {
+        "parameter": "RYR_I_per_copy_fitness",
+        "distribution": "log-uniform(0.25, 4.0)",
+        "lower": 0.25,
+        "upper": 4.0
+      },
+      {
+        "parameter": "parental_contribution_ratio_rho",
+        "distribution": "log-uniform(0.01, 5.0)",
+        "lower": 0.01,
+        "upper": 5.0
+      },
+      {
+        "parameter": "embryo_gRNA_WT_to_R",
+        "distribution": "Uniform(0, 1)",
+        "lower": 0.0,
+        "upper": 1.0
+      },
+      {
+        "parameter": "embryo_RYR_WT_to_R",
+        "distribution": "Uniform(0, 1)",
+        "lower": 0.0,
+        "upper": 1.0
+      },
+      {
+        "parameter": "background_B_carrier_fitness",
+        "distribution": "log-uniform(0.25, 10.0)",
+        "lower": 0.25,
+        "upper": 10.0
+      }
+    ],
+    "note": "Completed snapshot imported; posterior diagnostics are reported, not silently overridden.",
+    "settings": [
+      "settings_0.json",
+      "settings_1.json",
+      "settings_2.json"
+    ],
+    "chains": [
+      {
+        "original": "original-cluster/current_pf/Bdom_node1_20h_20261209/results/Bdom/chain_0.npz",
+        "sha256": "9c2c74dd7a3edd8e9fb150af8933951bf5a85fd64b2cca7a7befae94c86890ff"
+      },
+      {
+        "original": "original-cluster/current_pf/Bdom_node1_20h_20261209/results/Bdom/chain_1.npz",
+        "sha256": "e1b5624b082458ec80c9228d4dd1c2cfe87af7448380509b6d27dea9db01f1cf"
+      },
+      {
+        "original": "original-cluster/current_pf/Bdom_node1_20h_20261209/results/Bdom/chain_2.npz",
+        "sha256": "0f91bf6da17216b6044bc31b97558a932593c9576fe67d3848d141b359bb9ecd"
+      }
+    ],
+    "evidence_source": "original-cluster/current_pf/Bdom_node1_20h_20261209/results/Bdom/evidence",
+    "predictive_source": {
+      "path": "original-cluster/current_pf/Bdom_node1_20h_20261209/results/Bdom/predictive.npz",
+      "sha256": "66e5f3bf86f2f229edf0e5299e11525b23b4597e3e52aafaa937bfa34fbfc398"
+    }
+  },
+  {
+    "id": "G0Bdom",
+    "name": "G0+Bdom model",
+    "kind": "background",
+    "status": "frozen",
+    "source": "original-cluster/current_pf/G0_Bdom_node2_26h_20261209",
+    "model_dir": "models/G0Bdom",
+    "chain_dir": "models/G0Bdom/results/G0Bdom",
+    "settings": [
+      "settings_0.json",
+      "settings_1.json",
+      "settings_2.json"
+    ],
+    "chains": [
+      {
+        "original": "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/chain_0.npz",
+        "sha256": "2b03654160e0d17e4c165e50917a3245251bb63f370728e2ace0f074775ba4e7"
+      },
+      {
+        "original": "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/chain_1.npz",
+        "sha256": "ce6063d7a690a02e9c2241d0957e2578171ef2ca3fd5b22a5c44d83aeef86f7e"
+      },
+      {
+        "original": "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/chain_2.npz",
+        "sha256": "f7afd43c427669e66205d57b8832a2b000fad22baefa64b63bd4dc8aec169d19"
+      }
+    ],
+    "evidence_dir": "evidence/G0Bdom",
+    "evidence_source": "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/evidence",
+    "predictive_source": null
+  }
+]

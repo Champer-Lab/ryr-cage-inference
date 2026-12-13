@@ -1,0 +1,224 @@
+[
+  {
+    "fold": 0,
+    "radius_factor": 1.0,
+    "training_draws": 35250,
+    "estimating_draws": 35250,
+    "chains": 3,
+    "gap_per_chain": 1001,
+    "inside_fraction": 0.6897021276595745,
+    "support_draws": 256,
+    "prior_eligible": 256,
+    "positive_pf": 256,
+    "support_mass": 1.0,
+    "support_binomial_95_interval": [
+      0.9856936372709606,
+      1.0
+    ],
+    "support_log_mcse": 0.003675940144804231,
+    "logZ": -686.5908672759238,
+    "mcse": 0.03329990162091125,
+    "inverse_moment": {
+      "logmean": 686.5908672759238,
+      "mcse": 0.03309638820195014,
+      "ess": 9780.546805229902,
+      "max_normalized_term": 0.004063857187312939,
+      "original_logmean_mcse": 0.031738076965570815,
+      "long_batch_logmean_mcse": {
+        "250": 0.0323731821227343,
+        "500": 0.03299283482800787,
+        "1000": 0.03309638820195014
+      }
+    },
+    "per_chain_logZ_same_ellipse": [
+      -686.5892873485841,
+      -686.5375764031455,
+      -686.6429610108535
+    ]
+  },
+  {
+    "fold": 1,
+    "radius_factor": 1.0,
+    "training_draws": 35250,
+    "estimating_draws": 35250,
+    "chains": 3,
+    "gap_per_chain": 1001,
+    "inside_fraction": 0.6857304964539007,
+    "support_draws": 256,
+    "prior_eligible": 256,
+    "positive_pf": 256,
+    "support_mass": 1.0,
+    "support_binomial_95_interval": [
+      0.9856936372709606,
+      1.0
+    ],
+    "support_log_mcse": 0.003675940144804231,
+    "logZ": -686.568234412423,
+    "mcse": 0.04760352104491664,
+    "inverse_moment": {
+      "logmean": 686.568234412423,
+      "mcse": 0.04746138093150723,
+      "ess": 9314.620476662403,
+      "max_normalized_term": 0.004736440316922375,
+      "original_logmean_mcse": 0.04746138093150723,
+      "long_batch_logmean_mcse": {
+        "250": 0.03289005308853945,
+        "500": 0.03283205616450779,
+        "1000": 0.03114669495705565
+      }
+    },
+    "per_chain_logZ_same_ellipse": [
+      -686.5126269739651,
+      -686.6586219194877,
+      -686.5268823220207
+    ]
+  },
+  {
+    "fold": 0,
+    "radius_factor": 0.8,
+    "training_draws": 35250,
+    "estimating_draws": 35250,
+    "chains": 3,
+    "gap_per_chain": 1001,
+    "inside_fraction": 0.40170212765957447,
+    "support_draws": 256,
+    "prior_eligible": 256,
+    "positive_pf": 256,
+    "support_mass": 1.0,
+    "support_binomial_95_interval": [
+      0.9856936372709606,
+      1.0
+    ],
+    "support_log_mcse": 0.003675940144804231,
+    "logZ": -686.5817884522163,
+    "mcse": 0.04323019940854366,
+    "inverse_moment": {
+      "logmean": 686.5817884522163,
+      "mcse": 0.043073630041526166,
+      "ess": 11305.172530441634,
+      "max_normalized_term": 0.004455130551141485,
+      "original_logmean_mcse": 0.03498376198304227,
+      "long_batch_logmean_mcse": {
+        "250": 0.03600657595074275,
+        "500": 0.03772728541938253,
+        "1000": 0.043073630041526166
+      }
+    },
+    "per_chain_logZ_same_ellipse": [
+      -686.5595132214448,
+      -686.6017274719638,
+      -686.5836765086423
+    ]
+  },
+  {
+    "fold": 1,
+    "radius_factor": 0.8,
+    "training_draws": 35250,
+    "estimating_draws": 35250,
+    "chains": 3,
+    "gap_per_chain": 1001,
+    "inside_fraction": 0.3994326241134752,
+    "support_draws": 256,
+    "prior_eligible": 256,
+    "positive_pf": 256,
+    "support_mass": 1.0,
+    "support_binomial_95_interval": [
+      0.9856936372709606,
+      1.0
+    ],
+    "support_log_mcse": 0.003675940144804231,
+    "logZ": -686.564501182862,
+    "mcse": 0.04985296213865062,
+    "inverse_moment": {
+      "logmean": 686.564501182862,
+      "mcse": 0.04971725352480313,
+      "ess": 11441.571130156608,
+      "max_normalized_term": 0.007027135652791073,
+      "original_logmean_mcse": 0.0473326206909327,
+      "long_batch_logmean_mcse": {
+        "250": 0.04086245515985731,
+        "500": 0.04118675750982677,
+        "1000": 0.04971725352480313
+      }
+    },
+    "per_chain_logZ_same_ellipse": [
+      -686.4947881624058,
+      -686.6518626369368,
+      -686.5402571609359
+    ]
+  },
+  {
+    "fold": 0,
+    "radius_factor": 1.2,
+    "training_draws": 35250,
+    "estimating_draws": 35250,
+    "chains": 3,
+    "gap_per_chain": 1001,
+    "inside_fraction": 0.877758865248227,
+    "support_draws": 256,
+    "prior_eligible": 256,
+    "positive_pf": 256,
+    "support_mass": 1.0,
+    "support_binomial_95_interval": [
+      0.9856936372709606,
+      1.0
+    ],
+    "support_log_mcse": 0.003675940144804231,
+    "logZ": -686.5455659122803,
+    "mcse": 0.06603078817565898,
+    "inverse_moment": {
+      "logmean": 686.5455659122803,
+      "mcse": 0.06592838881051594,
+      "ess": 8735.332779544235,
+      "max_normalized_term": 0.004605425686592953,
+      "original_logmean_mcse": 0.06592838881051594,
+      "long_batch_logmean_mcse": {
+        "250": 0.03643295952053411,
+        "500": 0.035004000462692815,
+        "1000": 0.03680153135664298
+      }
+    },
+    "per_chain_logZ_same_ellipse": [
+      -686.4477720952254,
+      -686.5107401965884,
+      -686.6654715120463
+    ]
+  },
+  {
+    "fold": 1,
+    "radius_factor": 1.2,
+    "training_draws": 35250,
+    "estimating_draws": 35250,
+    "chains": 3,
+    "gap_per_chain": 1001,
+    "inside_fraction": 0.8664964539007092,
+    "support_draws": 256,
+    "prior_eligible": 256,
+    "positive_pf": 256,
+    "support_mass": 1.0,
+    "support_binomial_95_interval": [
+      0.9856936372709606,
+      1.0
+    ],
+    "support_log_mcse": 0.003675940144804231,
+    "logZ": -686.5494057025027,
+    "mcse": 0.04452579606527612,
+    "inverse_moment": {
+      "logmean": 686.5494057025027,
+      "mcse": 0.04437379834202133,
+      "ess": 10151.925830538992,
+      "max_normalized_term": 0.00994094768338129,
+      "original_logmean_mcse": 0.04091876836753944,
+      "long_batch_logmean_mcse": {
+        "250": 0.04091922730957002,
+        "500": 0.04437379834202133,
+        "1000": 0.039720925281737415
+      }
+    },
+    "per_chain_logZ_same_ellipse": [
+      -686.5401288098014,
+      -686.6145497864067,
+      -686.4895720419294
+    ]
+  }
+]

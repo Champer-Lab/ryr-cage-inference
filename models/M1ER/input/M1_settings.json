@@ -1,0 +1,121 @@
+{
+  "model": "M1",
+  "description": "No temporary early-generation fitness coefficient.",
+  "stage": "formal",
+  "created": "2026-12-01T17:03:05+08:00",
+  "parameter_names": [
+    "Cas9_C_per_copy_fitness",
+    "gRNA_D_per_copy_fitness",
+    "RYR_I_per_copy_fitness",
+    "parental_contribution_ratio_rho"
+  ],
+  "prior_lower": [
+    0.25,
+    0.25,
+    0.25,
+    0.01
+  ],
+  "prior_upper": [
+    4.0,
+    4.0,
+    4.0,
+    5.0
+  ],
+  "prior": "independent proper bounded log-uniform",
+  "seed": 2026121111,
+  "threads": 24,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "particles_per_panel": [
+    1024,
+    4096,
+    8192,
+    256,
+    512,
+    512
+  ],
+  "guide_strength": 0.35,
+  "rng_version": "seedsequence-block32-v1",
+  "iterations": 17000,
+  "warmup": 1000,
+  "initial_z": [
+    0.02899443431739991,
+    0.00371903880611336,
+    0.0936811967642856,
+    -1.7522869599106174
+  ],
+  "proposal_mean": [
+    0.027172633176847535,
+    0.018911630652304206,
+    0.14320098536332324,
+    -1.75017882511422
+  ],
+  "proposal_covariance": [
+    [
+      0.0029685594942850525,
+      -0.0002015237368538998,
+      -0.0005439746625920402,
+      -0.0009424171516200216
+    ],
+    [
+      -0.0002015237368538998,
+      0.0016807631210002346,
+      -9.625030139840353e-05,
+      0.0010206984388709628
+    ],
+    [
+      -0.0005439746625920402,
+      -9.625030139840353e-05,
+      0.0017460688192822407,
+      0.00038568420900546334
+    ],
+    [
+      -0.0009424171516200216,
+      0.0010206984388709628,
+      0.00038568420900546334,
+      0.028597199691754546
+    ]
+  ],
+  "proposal": "fixed mixture: 60% conditional coordinate Student-t7, 20% independence Student-t7, 20% Gaussian random walk",
+  "old_posterior_samples_used": false,
+  "particle_noise_calibrated": true,
+  "source_hashes": {
+    "data/observations.npz": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+    "data/transition_kernel.npz": "de686285f0ee11fafa4ace38577f403e8753d1f0fdf7450bf12a71fca1024021",
+    "data/model_constants.json": "5b046fd4e3a9b7be5dd551cb1a8612dd27f9e1e74716d7170a61664533e0085a",
+    "gene_drive_pf/model.py": "2b7ec964ceb6b8eaa907fac20fb9ecb77096ee9e67e4f863c5e70e6e56fc49a9",
+    "model_comparison/inference.py": "60d7ac23caebe19b97a4b757e17d9bda65bb7216945398694dd8b9db93ef0e44",
+    "model_comparison/full_pf.py": "da98400c47e6d7e7d625b5d9ec2b89fd275f20149c1da5d88e722fc30373b8ab",
+    "model_comparison/parallel_pf.py": "283381f3dd23f30d1b66189f4dd76834ca787b9ef82556a4134b7fea9ab39ebf",
+    "model_comparison/pmmh_core.py": "b6df5dc96050698e18f8970598d54d62414ada8bfe23d4e8d31484301b0c1907",
+    "model_comparison/model_specs.py": "c352c5d1bd68c3425599352baea446579c75a172c0a51f572eccf650ff4fd2d7",
+    "model_comparison/bayes_core.py": "96ef3d5a4125709daee04442a4a107a72b46efcfd804202d7adfd38d6a20825a"
+  },
+  "noise_audit_file": "formal_noise_audit_0.json",
+  "pilot_draws_for_proposal_only": 800,
+  "stop_rule": "fixed 17000 iterations; convergence is assessed afterward"
+}

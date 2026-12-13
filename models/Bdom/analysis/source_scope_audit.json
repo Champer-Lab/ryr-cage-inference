@@ -1,0 +1,14 @@
+{
+  "unchanged_files": [
+    "background_parallel.py",
+    "gene_drive_pf/model.py",
+    "model_comparison/pmmh_core.py",
+    "model_comparison/model_specs.py",
+    "data/transition_kernel.npz",
+    "data/observations.npz",
+    "data/model_constants.json"
+  ],
+  "only_background_biology_change": "mode 3 multiplies by theta[6] when background copy count > 0",
+  "passed": true,
+  "node2_task_not_modified": true
+}

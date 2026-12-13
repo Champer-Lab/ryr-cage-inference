@@ -1,0 +1,68 @@
+{
+  "cages": [
+    "drive_1",
+    "drive_2",
+    "drive_3",
+    "control_1",
+    "control_2",
+    "control_3"
+  ],
+  "alleles": {
+    "Cas9": [
+      "WT",
+      "C"
+    ],
+    "gRNA": [
+      "WT",
+      "R",
+      "D"
+    ],
+    "RYR": [
+      "WT",
+      "I",
+      "R"
+    ]
+  },
+  "female_recombination_gRNA_RYR": 0.44,
+  "male_recombination_gRNA_RYR": 0.0,
+  "gRNA_HDR_given_cut": {
+    "female": 0.6304909560723515,
+    "male": 0.42705971277399857
+  },
+  "RYR_HDR_given_cut": {
+    "female": 0.8372093023255814,
+    "male": 0.8372093023255814
+  },
+  "RYR_HDR_evidence_note": "Female 36/43 measured; male value is borrowed in M4-M6.",
+  "M7_male_RYR_HDR_given_cut_prior": {
+    "distribution": "uniform",
+    "lower": 0.0,
+    "upper": 1.0
+  },
+  "germline_cut_when_C_and_D_present": 1.0,
+  "embryo_gRNA_WT_to_R_prior": {
+    "distribution": "uniform",
+    "lower": 0.0,
+    "upper": 1.0
+  },
+  "embryo_RYR_WT_to_R_prior": {
+    "distribution": "uniform",
+    "lower": 0.0,
+    "upper": 1.0
+  },
+  "RYR_R_R_viability": 0.0,
+  "RYR_fitness_classes_M4_M5": {
+    "WT_I": "RYR_WT_I_fitness",
+    "I_I": "RYR_I_I_fitness",
+    "I_R": "RYR_I_I_fitness"
+  },
+  "RYR_fitness_classes_M6_M7": {
+    "WT_I": "RYR_WT_I_fitness",
+    "I_I": "RYR_I_I_fitness",
+    "I_R": "RYR_I_R_fitness"
+  },
+  "gRNA_R_per_copy_fitness": 1.0,
+  "G0_released_fraction": 0.25,
+  "G0_total_adults": 120,
+  "G0_to_G1_embryo_conversion_special_case": false
+}

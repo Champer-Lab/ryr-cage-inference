@@ -1,0 +1,226 @@
+{
+  "threads": 28,
+  "cpu_affinity": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+  ],
+  "particles_per_panel": [
+    1024,
+    4096,
+    4096,
+    256,
+    1024,
+    512
+  ],
+  "guide_strength": 0.35,
+  "model": "Bdom",
+  "model_code": 3,
+  "seed": 20261209412,
+  "mean": [
+    0.004571837148538247,
+    -0.001390045445050578,
+    0.052108820982101386,
+    -1.1836498018606225,
+    -0.588357724899853,
+    -1.0149023250353664,
+    1.559700095795505
+  ],
+  "covariance": [
+    [
+      0.0015430018810425497,
+      -0.00010496538985197055,
+      -7.898180329218956e-06,
+      0.0011992914606848285,
+      -0.017120023466491104,
+      -0.006851196763637117,
+      -0.0011733067900332444
+    ],
+    [
+      -0.00010496538985197055,
+      0.0006431397904312866,
+      -0.00028882309615862036,
+      -4.6597845332089695e-05,
+      0.010488755903756081,
+      -0.0011309603994989947,
+      -0.0007555331880151648
+    ],
+    [
+      -7.898180329218956e-06,
+      -0.00028882309615862036,
+      0.0012740647987597453,
+      0.0010966856718138034,
+      -0.002348966627978478,
+      0.0015801430044897515,
+      -0.00046004958697896476
+    ],
+    [
+      0.0011992914606848285,
+      -4.6597845332089695e-05,
+      0.0010966856718138034,
+      0.018485970229779096,
+      0.01357804277296475,
+      -0.009695134597855311,
+      -0.0036315426194668855
+    ],
+    [
+      -0.017120023466491104,
+      0.010488755903756081,
+      -0.002348966627978478,
+      0.01357804277296475,
+      4.020678301535224,
+      0.19698901779684058,
+      -0.012908292158559452
+    ],
+    [
+      -0.006851196763637117,
+      -0.0011309603994989947,
+      0.0015801430044897515,
+      -0.009695134597855311,
+      0.19698901779684058,
+      0.8605816708525085,
+      0.008813458247429413
+    ],
+    [
+      -0.0011733067900332444,
+      -0.0007555331880151648,
+      -0.00046004958697896476,
+      -0.0036315426194668855,
+      -0.012908292158559452,
+      0.008813458247429413,
+      0.038765918066151525
+    ]
+  ],
+  "initial_z": [
+    0.008081023077126118,
+    0.001708855704739715,
+    0.08641656627352323,
+    -1.3236407401586423,
+    -1.3247378755882748,
+    -1.2508807598952536,
+    1.285518055735654
+  ],
+  "warmup": 2000,
+  "max_steps": null,
+  "priors": [
+    {
+      "parameter": "Cas9_C_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "gRNA_D_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "RYR_I_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "parental_contribution_ratio_rho",
+      "distribution": "log-uniform(0.01, 5.0)",
+      "lower": 0.01,
+      "upper": 5.0
+    },
+    {
+      "parameter": "embryo_gRNA_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "embryo_RYR_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "background_B_carrier_fitness",
+      "distribution": "log-uniform(0.25, 10.0)",
+      "lower": 0.25,
+      "upper": 10.0
+    }
+  ],
+  "parameter_names": [
+    "Cas9_C_per_copy_fitness",
+    "gRNA_D_per_copy_fitness",
+    "RYR_I_per_copy_fitness",
+    "parental_contribution_ratio_rho",
+    "embryo_gRNA_WT_to_R",
+    "embryo_RYR_WT_to_R",
+    "background_B_carrier_fitness"
+  ],
+  "source_hashes": {
+    "analysis/report.py": "10acf3097df9eb82ac89a4f6d202a070705f77465815b216f3bee6f6804f07d4",
+    "analysis/source_scope_audit.json": "6ee7de849d8130c23fd529b88c18e8fc3c048649e8afde7b4e4e3122fb8ff3d3",
+    "background_parallel.py": "7412338b2a9b5ebd4b7cf40e3ff8978e0d6bcd961291ad9ceefd86573caff14c",
+    "background_pf.py": "f355d8fccd7f34b17417278ad20169e4f978362bf96dcaa9330891d4058aa21b",
+    "baseline_model.py": "253abd85080be233cd1afa1c5702c13f81650c9a2d03ab665bd889184a22e428",
+    "data/model_constants.json": "e574f837652af18782099fd343550b2bb7b9f14fdae933625e59be0d43cb6a19",
+    "data/observations.csv": "8e8d742f863b29c0ec9178a5f17ff96232636e668d5b06bbb1d985e2926d89f9",
+    "data/observations.npz": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+    "data/transition_kernel.npz": "de686285f0ee11fafa4ace38577f403e8753d1f0fdf7450bf12a71fca1024021",
+    "diagnose.py": "b1c47d56ca1ceb1d2af2f3e49b6d5ddced4bdd18e36261a89130b94f19808db2",
+    "gene_drive_pf/__init__.py": "553574ff9ed80e5e2a917aae17330b4598266b667a52a04459da59a74275d1ac",
+    "gene_drive_pf/model.py": "2b7ec964ceb6b8eaa907fac20fb9ecb77096ee9e67e4f863c5e70e6e56fc49a9",
+    "input/previous_proposal_summaries.json": "55915bcca83b15d334d3447ba40138ee00db6f575b42ad3ad6303b144e3a986d",
+    "model.py": "ee6d03b03b1324ee955ce283bad72fe358b11de7fd01ab18c3d83951af9522a3",
+    "model_comparison/__init__.py": "222c19a9a423e73cbb950ef380eb76db9f484d21c62cc18cd1e17fe3a5ec762a",
+    "model_comparison/bayes_core.py": "df81ea365bef74483250805d6eb9e41a8040206e5fd254aa38462cb942eea5de",
+    "model_comparison/full_pf.py": "b7ba197c5c6c7c3c02cbfe6b697eed399415552e682ddc28f47969def43ad9c0",
+    "model_comparison/germline.py": "46c44f5dc74b85cfded3737f868128235ce684e286312acb4d2689f13d687d82",
+    "model_comparison/inference.py": "216c4c5810ab963e414edc5a26fdbc14950292c57497b86c1a6fe86332390642",
+    "model_comparison/model_specs.py": "0b65498f28729f269d1247af6eadeea757695caa31d0434ae8e4586d131fd369",
+    "model_comparison/parallel_pf.py": "283381f3dd23f30d1b66189f4dd76834ca787b9ef82556a4134b7fea9ab39ebf",
+    "model_comparison/pmmh_core.py": "caa4730ae16f39c3bccf62d72be9f7800bda89ab9cce347fd7224930c0bf4e64",
+    "predictive.py": "174016cee9f2d05c9a09faf86814e80008f6361ee8e420a4629d2b769b2326d0",
+    "prepare.py": "afdb3296b02f38c6cbfc7f659183ef33a55bbd2c303411b1a1f496897f8a2251",
+    "run_20h.py": "0625926b0e77d9935308914e62797ecb8a7e1b52733bde299b78a0ee1cea0ac7",
+    "run_chain.py": "030ecb5de0529024ffbb92cf039d1f0a927dfe55f92e672558740d22f51dae91",
+    "tests/validate.py": "8178fed8ea00cf827607ae5e6a92319b3ff335767d8e97b975a7f91109e9acdb"
+  },
+  "initial_background": "both drive and control release F1 Bb; reference bb",
+  "background_fitness": "bb=1, Bb=BB=s",
+  "background_linkage": "independent assortment from all three observed loci, both sexes",
+  "G0_multiplier": 1.0,
+  "embryo_rates_apply_from_G0": true,
+  "all_generations_in_likelihood": true,
+  "background_prior_upper": 10.0,
+  "old_samples_used_only_for_initial_proposal": true,
+  "proposal": "fixed 60% conditional t7, 20% independence t7, 20% Gaussian joint random walk",
+  "rng_version": "seedsequence-block32-v1",
+  "noise_audit_passed": true,
+  "particle_cap_per_panel": 8192,
+  "particle_cap_total": 24576,
+  "fresh_PF_initialization": true
+}

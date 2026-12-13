@@ -1,0 +1,89 @@
+{
+  "source": "original-cluster/current_pf/G0_Bdom_node2_26h_20261209",
+  "source_chain_sha256": {
+    "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/chain_0.npz": "2b03654160e0d17e4c165e50917a3245251bb63f370728e2ace0f074775ba4e7",
+    "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/chain_1.npz": "ce6063d7a690a02e9c2241d0957e2578171ef2ca3fd5b22a5c44d83aeef86f7e",
+    "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/chain_2.npz": "f7afd43c427669e66205d57b8832a2b000fad22baefa64b63bd4dc8aec169d19"
+  },
+  "settings_sha256": {
+    "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/settings_0.json": "9b1b367cbe04dd0ca269268f2cf5ce438f287687e2a6e50ea538654e525c30bd",
+    "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/settings_1.json": "563fa876168a7fbb4a2a0efcb9af7d05188e79b3a7f5efb498fd859ebf6bd5d1",
+    "original-cluster/current_pf/G0_Bdom_node2_26h_20261209/results/G0Bdom/settings_2.json": "2b10eec7a38027f68dfa4364309bb050007865d15d650c035511090199d3208b"
+  },
+  "retained_available_per_chain": [
+    46452,
+    38828,
+    38490
+  ],
+  "retained_used_per_chain": 38490,
+  "particles_per_panel": [
+    1024,
+    8192,
+    8192,
+    512,
+    1024,
+    512
+  ],
+  "guide_strength": 0.35,
+  "support_draws_per_fold_radius": 256,
+  "workers": 11,
+  "threads_per_worker": 8,
+  "host": "c62e9283ab07",
+  "prior_rows": [
+    {
+      "parameter": "Cas9_C_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "gRNA_D_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "RYR_I_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "parental_contribution_ratio_rho",
+      "distribution": "log-uniform(0.01, 5.0)",
+      "lower": 0.01,
+      "upper": 5.0
+    },
+    {
+      "parameter": "embryo_gRNA_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "embryo_RYR_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "background_B_carrier_fitness",
+      "distribution": "log-uniform(0.25, 10.0)",
+      "lower": 0.25,
+      "upper": 10.0
+    },
+    {
+      "parameter": "shared_all_cages_G0_gRNA_carrier_factor",
+      "distribution": "log-uniform(0.25, 40.0)",
+      "lower": 0.25,
+      "upper": 40.0
+    }
+  ],
+  "fixed_G0_multiplier": null,
+  "adapter": "eight-parameter dominant background plus shared G0 effect; F1 Bb released founders",
+  "data_sha256": {
+    "observations.npz": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+    "transition_kernel.npz": "de686285f0ee11fafa4ace38577f403e8753d1f0fdf7450bf12a71fca1024021",
+    "model_constants.json": "e574f837652af18782099fd343550b2bb7b9f14fdae933625e59be0d43cb6a19"
+  }
+}
