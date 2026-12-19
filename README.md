@@ -140,6 +140,17 @@ Python 3.11–3.13 with the pinned versions in `requirements.txt`
 The archived run used Linux; `scripts/refit.py` binds CPU affinity and is
 written for Linux hosts. Continuous integration checks Python 3.11 and 3.13.
 
+### Regression snapshots
+
+The Linux x86-64 checks for `Bdom` and `G0+Bdom` use the six values per model
+in [the Linux snapshot](tests/data/panels_linux_x86_64.json). Both Python
+versions reported identical full-precision values in
+[run 50508661460](https://github.com/Champer-Lab/ryr-cage-inference/actions/runs/50508661460)
+at commit `4c0d6df`. All other cases use the original `golden_*.json` values.
+The comparison uses `rtol=0`, `atol=1e-9` throughout. These snapshots detect
+changes in software output; they do not explain the discrepancy with the
+original reference or independently validate the scientific results.
+
 ## License
 
 Code is MIT ([LICENSE](LICENSE)); the observation arrays, chains and cached
