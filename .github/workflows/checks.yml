@@ -46,6 +46,20 @@ jobs:
       - name: Rebuild every table and figure from the archived chains
         run: python reproduce.py
       - name: Check the artifacts
+        shell: bash
         run: |
-          test -f tables/model_comparison.csv
-          test "$(find figures -name '*.png' | wc -l)" -eq 39
+          test -s tables/model_comparison.csv
+          plates=(comparison/{evidence_comparison,prediction_error_comparison,RMSE_by_generation}
+                  diagnostics/diagnostics_summary)
+          for model in Simple G0-separate Bdom G0+Bdom; do
+            plates+=("$model"/{posterior,traces,acf,correlation,joint,predictive_trajectories})
+          done
+          for ext in png pdf; do
+            for plate in "${plates[@]}"; do
+              file="figures/$plate.$ext"
+              test -s "$file" || { echo "Missing or empty: $file"; exit 1; }
+            done
+            count=$(find figures -type f -name "*.$ext" | wc -l)
+            echo "$ext: $count files (expected ${#plates[@]})"
+            test "$count" -eq "${#plates[@]}"
+          done

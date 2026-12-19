@@ -57,9 +57,11 @@ def test_unified_evaluator_matches_deterministic_golden(model: str) -> None:
         range(6),
         np.zeros(6),
     )
-    # The original recomputation is deterministic for Simple/G0-separate.  Parallel
-    # background reductions can move by a few 1e-14 between library builds.
-    np.testing.assert_allclose(value, golden["panels"], rtol=0, atol=1e-9)
+    # NumPy's default failure summary rounds more coarsely than the tolerance.
+    np.testing.assert_allclose(
+        value, golden["panels"], rtol=0, atol=1e-9,
+        err_msg=f"{model} full precision: {np.asarray(value).tolist()}",
+    )
 
 
 def test_chain_loader_uses_package_specs_without_per_model_code() -> None:

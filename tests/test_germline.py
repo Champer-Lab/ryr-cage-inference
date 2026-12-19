@@ -13,7 +13,9 @@ def test_female_recombination_probability_uses_kosambi_map_distance() -> None:
     expected = 0.5 * math.tanh(2.0 * map_distance_morgans)
     assert map_distance_morgans == germline.FEMALE_MAP_DISTANCE_MORGANS
     assert expected == germline.FEMALE_RECOMBINATION
-    assert germline.FEMALE_RECOMBINATION == 0.3532096601986176
+    # Keep the transform check exact, but allow one ULP between libm builds.
+    reference = 0.3532096601986176
+    assert abs(germline.FEMALE_RECOMBINATION - reference) <= math.ulp(reference)
     assert germline.MALE_RECOMBINATION == 0.0
 
 
