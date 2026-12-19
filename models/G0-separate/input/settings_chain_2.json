@@ -1,0 +1,230 @@
+{
+  "model": "M2ER",
+  "description": "M2 fitness structure with one multiplicative RYR-I per-copy fitness, plus estimated gRNA and RYR embryo WT-to-R resistance probabilities.",
+  "stage": "formal_three_chain",
+  "created": "2026-12-04T20:10:41+08:00",
+  "parameter_names": [
+    "Cas9_C_per_copy_fitness",
+    "gRNA_D_per_copy_fitness",
+    "RYR_I_per_copy_fitness",
+    "parental_contribution_ratio_rho",
+    "embryo_gRNA_WT_to_R",
+    "embryo_RYR_WT_to_R",
+    "shared_all_cages_G0_gRNA_carrier_factor"
+  ],
+  "prior_lower": [
+    0.25,
+    0.25,
+    0.25,
+    0.01,
+    0.0,
+    0.0,
+    0.25
+  ],
+  "prior_upper": [
+    4.0,
+    4.0,
+    4.0,
+    5.0,
+    1.0,
+    1.0,
+    40.0
+  ],
+  "prior_types": [
+    "bounded_log_uniform",
+    "bounded_log_uniform",
+    "bounded_log_uniform",
+    "bounded_log_uniform",
+    "uniform_0_1",
+    "uniform_0_1",
+    "bounded_log_uniform"
+  ],
+  "priors": [
+    {
+      "parameter": "Cas9_C_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "gRNA_D_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "RYR_I_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "parental_contribution_ratio_rho",
+      "distribution": "log-uniform(0.01, 5.0)",
+      "lower": 0.01,
+      "upper": 5.0
+    },
+    {
+      "parameter": "embryo_gRNA_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "embryo_RYR_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "shared_all_cages_G0_gRNA_carrier_factor",
+      "distribution": "log-uniform(0.25, 40.0)",
+      "lower": 0.25,
+      "upper": 40.0
+    }
+  ],
+  "sampling_coordinates": "log for positive parameters; logit for embryo rates",
+  "seed": 2028124517,
+  "threads": 24,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "particles_per_panel": [
+    512,
+    8192,
+    4096,
+    128,
+    1024,
+    512
+  ],
+  "guide_strength": 0.35,
+  "rng_version": "seedsequence-block32-v1",
+  "iterations": 17000,
+  "warmup": 1000,
+  "initial_z": [
+    0.05334934508424488,
+    0.00922159596549193,
+    0.09249424986578716,
+    -1.6926761480285304,
+    -0.8965641783638039,
+    0.4404318409929654,
+    1.361168544560239
+  ],
+  "proposal_mean": [
+    0.026022440169553625,
+    0.02738865053104491,
+    0.09081241862453446,
+    -1.261614624086259,
+    0.13986104974004246,
+    -0.6251893487631995,
+    1.3951941604055493
+  ],
+  "proposal_covariance": [
+    [
+      0.0015186989805208977,
+      -0.0001991708673834709,
+      -0.0002597286139765026,
+      0.0006378501840925075,
+      0.0013554968795288541,
+      0.0038789720121116702,
+      -0.00012174261929229781
+    ],
+    [
+      -0.0001991708673834709,
+      0.000556430448153754,
+      -0.00013235637230414693,
+      -0.00030144553643249615,
+      -0.0006245956354277316,
+      -0.003379593593906251,
+      -0.0001846471212572859
+    ],
+    [
+      -0.0002597286139765026,
+      -0.00013235637230414693,
+      0.0020957583659618573,
+      -0.00032541188891683706,
+      -0.00471278869187033,
+      0.003950563436724991,
+      -0.0007040762842399166
+    ],
+    [
+      0.0006378501840925075,
+      -0.00030144553643249615,
+      -0.00032541188891683706,
+      0.023362041700654052,
+      0.04044990318175413,
+      -0.017482930873989517,
+      -0.00017540874190876158
+    ],
+    [
+      0.0013554968795288541,
+      -0.0006245956354277316,
+      -0.00471278869187033,
+      0.04044990318175413,
+      0.6964183946730312,
+      -0.08288666371871901,
+      0.010784089648696772
+    ],
+    [
+      0.0038789720121116702,
+      -0.003379593593906251,
+      0.003950563436724991,
+      -0.017482930873989517,
+      -0.08288666371871901,
+      0.30296866616390744,
+      -0.023245664557530785
+    ],
+    [
+      -0.00012174261929229781,
+      -0.0001846471212572859,
+      -0.0007040762842399166,
+      -0.00017540874190876158,
+      0.010784089648696772,
+      -0.023245664557530785,
+      0.039719928199599366
+    ]
+  ],
+  "proposal": "fixed mixture: 60% conditional coordinate Student-t7, 20% independence Student-t7, 20% Gaussian random walk",
+  "old_posterior_samples_used": false,
+  "particle_noise_calibrated": true,
+  "source_hashes": {
+    "data/observations.npz": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+    "data/transition_kernel.npz": "de686285f0ee11fafa4ace38577f403e8753d1f0fdf7450bf12a71fca1024021",
+    "data/model_constants.json": "e574f837652af18782099fd343550b2bb7b9f14fdae933625e59be0d43cb6a19",
+    "gene_drive_pf/model.py": "2b7ec964ceb6b8eaa907fac20fb9ecb77096ee9e67e4f863c5e70e6e56fc49a9",
+    "model_comparison/inference.py": "216c4c5810ab963e414edc5a26fdbc14950292c57497b86c1a6fe86332390642",
+    "model_comparison/full_pf.py": "b7ba197c5c6c7c3c02cbfe6b697eed399415552e682ddc28f47969def43ad9c0",
+    "model_comparison/parallel_pf.py": "283381f3dd23f30d1b66189f4dd76834ca787b9ef82556a4134b7fea9ab39ebf",
+    "model_comparison/pmmh_core.py": "caa4730ae16f39c3bccf62d72be9f7800bda89ab9cce347fd7224930c0bf4e64",
+    "model_comparison/model_specs.py": "0b65498f28729f269d1247af6eadeea757695caa31d0434ae8e4586d131fd369",
+    "model_comparison/bayes_core.py": "df81ea365bef74483250805d6eb9e41a8040206e5fd254aa38462cb942eea5de"
+  },
+  "noise_audit_file": "formal_noise_audit_0.json",
+  "pilot_draws_for_proposal_only": 800,
+  "stop_rule": "fixed 17000 iterations with 1000 warmup per chain; convergence assessed jointly after all three chains",
+  "chain_index": 2,
+  "initialization": "pilot PC1 low/median/high actual states"
+}

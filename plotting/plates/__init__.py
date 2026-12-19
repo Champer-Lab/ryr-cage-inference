@@ -1,0 +1,1 @@
+"""Independent publication-figure plates."""

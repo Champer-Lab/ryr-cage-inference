@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# reproduce.py writes these on demand; they are rebuildable, not part of the
+# archive. The predictive caches under derived/ are inputs and stay tracked.
+/figures/
+/tables/
+/supplementary/
+/validation/
+/fresh_derived/
+/runs/
+/derived/**
+!/derived/*/
+!/derived/*/predictive.npz
+
+# Editor and operating-system clutter
+.DS_Store
+.idea/
+*.swp

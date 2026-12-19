@@ -1,0 +1,253 @@
+{
+  "workers": 4,
+  "threads_per_worker": 4,
+  "log_sha256": "bebc856f9117d3602cf2204de69e86ac32af96ffdf770928a8afd75c1c6cdb8e",
+  "result": {
+    "model": "G0-separate",
+    "method": "three-chain two-fold support-corrected THAMES on saved PMMH extended states",
+    "logZ": -664.6344801530149,
+    "mcse_max_fold": 0.055031516939197625,
+    "half_difference": 0.024804317824134614,
+    "radius_means": {
+      "0.8": -664.6441817933935,
+      "1.0": -664.6344801530149,
+      "1.2": -664.6336522371732
+    },
+    "radius_range": 0.010529556220262748,
+    "source_chain_sha256": {
+      "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_0.npz": "56ebf9fc3137ffd14ff459f20e1d95635e4da879427d31f4ef1102a906d1f1ac",
+      "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_1.npz": "b3ecfa52ebe763a9e4b4c07f6cb059168fd8cf15990f29baafc729ff154b4b62",
+      "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_2.npz": "6a6690ae02d3b32fd7a157382a6151069948db945a676bfe765598429672992f"
+    },
+    "retained_used_per_chain": 27486,
+    "estimates": [
+      {
+        "fold": 0,
+        "radius_factor": 1.0,
+        "training_draws": 39729,
+        "estimating_draws": 39729,
+        "chains": 3,
+        "gap_per_chain": 1000,
+        "inside_fraction": 0.6681013868962219,
+        "support_draws": 256,
+        "prior_eligible": 256,
+        "positive_pf": 256,
+        "support_mass": 1.0,
+        "support_binomial_95_interval": [
+          0.9856936372709606,
+          1.0
+        ],
+        "support_log_mcse": 0.003675940144804231,
+        "logZ": -664.6096758351907,
+        "mcse": 0.055031516939197625,
+        "inverse_moment": {
+          "logmean": 664.6096758351907,
+          "mcse": 0.054908608803001115,
+          "ess": 8795.295515216048,
+          "max_normalized_term": 0.0061490275882086715,
+          "original_logmean_mcse": 0.04319572659875351,
+          "long_batch_logmean_mcse": {
+            "250": 0.05096105894079831,
+            "500": 0.054908608803001115,
+            "1000": 0.054455951155225966
+          }
+        },
+        "per_chain_logZ_same_ellipse": [
+          -664.5447529402045,
+          -664.6642565167848,
+          -664.6164156719946
+        ]
+      },
+      {
+        "fold": 1,
+        "radius_factor": 1.0,
+        "training_draws": 39729,
+        "estimating_draws": 39729,
+        "chains": 3,
+        "gap_per_chain": 1000,
+        "inside_fraction": 0.7011754637670216,
+        "support_draws": 256,
+        "prior_eligible": 256,
+        "positive_pf": 256,
+        "support_mass": 1.0,
+        "support_binomial_95_interval": [
+          0.9856936372709606,
+          1.0
+        ],
+        "support_log_mcse": 0.003675940144804231,
+        "logZ": -664.659284470839,
+        "mcse": 0.053078984327896976,
+        "inverse_moment": {
+          "logmean": 664.659284470839,
+          "mcse": 0.052951544277130856,
+          "ess": 10570.54290484068,
+          "max_normalized_term": 0.009638213223360285,
+          "original_logmean_mcse": 0.052951544277130856,
+          "long_batch_logmean_mcse": {
+            "250": 0.046926392627467166,
+            "500": 0.0462410577458387,
+            "1000": 0.043768784923998647
+          }
+        },
+        "per_chain_logZ_same_ellipse": [
+          -664.7596527690852,
+          -664.6126030653487,
+          -664.597441578748
+        ]
+      },
+      {
+        "fold": 0,
+        "radius_factor": 0.8,
+        "training_draws": 39729,
+        "estimating_draws": 39729,
+        "chains": 3,
+        "gap_per_chain": 1000,
+        "inside_fraction": 0.37058571824108333,
+        "support_draws": 256,
+        "prior_eligible": 256,
+        "positive_pf": 256,
+        "support_mass": 1.0,
+        "support_binomial_95_interval": [
+          0.9856936372709606,
+          1.0
+        ],
+        "support_log_mcse": 0.003675940144804231,
+        "logZ": -664.6326451180158,
+        "mcse": 0.04980188386233578,
+        "inverse_moment": {
+          "logmean": 664.6326451180158,
+          "mcse": 0.049666035681231874,
+          "ess": 9704.24141245159,
+          "max_normalized_term": 0.005429481053975605,
+          "original_logmean_mcse": 0.043945298633304035,
+          "long_batch_logmean_mcse": {
+            "250": 0.04306557762303489,
+            "500": 0.0490498162402014,
+            "1000": 0.049666035681231874
+          }
+        },
+        "per_chain_logZ_same_ellipse": [
+          -664.6446351370782,
+          -664.6238010477583,
+          -664.629382691105
+        ]
+      },
+      {
+        "fold": 1,
+        "radius_factor": 0.8,
+        "training_draws": 39729,
+        "estimating_draws": 39729,
+        "chains": 3,
+        "gap_per_chain": 1000,
+        "inside_fraction": 0.40182234639683856,
+        "support_draws": 256,
+        "prior_eligible": 256,
+        "positive_pf": 256,
+        "support_mass": 1.0,
+        "support_binomial_95_interval": [
+          0.9856936372709606,
+          1.0
+        ],
+        "support_log_mcse": 0.003675940144804231,
+        "logZ": -664.655718468771,
+        "mcse": 0.04931881091135387,
+        "inverse_moment": {
+          "logmean": 664.655718468771,
+          "mcse": 0.049181628417140626,
+          "ess": 11413.762815633569,
+          "max_normalized_term": 0.009159690851034845,
+          "original_logmean_mcse": 0.04322171995041164,
+          "long_batch_logmean_mcse": {
+            "250": 0.04733414050162701,
+            "500": 0.049181628417140626,
+            "1000": 0.04337333687952264
+          }
+        },
+        "per_chain_logZ_same_ellipse": [
+          -664.7306775550227,
+          -664.6234566990651,
+          -664.6085292243098
+        ]
+      },
+      {
+        "fold": 0,
+        "radius_factor": 1.2,
+        "training_draws": 39729,
+        "estimating_draws": 39729,
+        "chains": 3,
+        "gap_per_chain": 1000,
+        "inside_fraction": 0.852324498477183,
+        "support_draws": 256,
+        "prior_eligible": 256,
+        "positive_pf": 256,
+        "support_mass": 1.0,
+        "support_binomial_95_interval": [
+          0.9856936372709606,
+          1.0
+        ],
+        "support_log_mcse": 0.003675940144804231,
+        "logZ": -664.5986812174544,
+        "mcse": 0.060310358886806165,
+        "inverse_moment": {
+          "logmean": 664.5986812174544,
+          "mcse": 0.06019822965093887,
+          "ess": 9482.019816391352,
+          "max_normalized_term": 0.011557045352216062,
+          "original_logmean_mcse": 0.055750175957956526,
+          "long_batch_logmean_mcse": {
+            "250": 0.06019822965093887,
+            "500": 0.058989611838232765,
+            "1000": 0.059571579496389915
+          }
+        },
+        "per_chain_logZ_same_ellipse": [
+          -664.5018020300032,
+          -664.6409244842283,
+          -664.6466959685946
+        ]
+      },
+      {
+        "fold": 1,
+        "radius_factor": 1.2,
+        "training_draws": 39729,
+        "estimating_draws": 39729,
+        "chains": 3,
+        "gap_per_chain": 1000,
+        "inside_fraction": 0.8955171285458985,
+        "support_draws": 256,
+        "prior_eligible": 256,
+        "positive_pf": 256,
+        "support_mass": 1.0,
+        "support_binomial_95_interval": [
+          0.9856936372709606,
+          1.0
+        ],
+        "support_log_mcse": 0.003675940144804231,
+        "logZ": -664.668623256892,
+        "mcse": 0.06351793145135037,
+        "inverse_moment": {
+          "logmean": 664.668623256892,
+          "mcse": 0.06341147435527944,
+          "ess": 9952.624846101642,
+          "max_normalized_term": 0.013071802064261161,
+          "original_logmean_mcse": 0.05877233508836652,
+          "long_batch_logmean_mcse": {
+            "250": 0.06341147435527944,
+            "500": 0.06173826709105032,
+            "1000": 0.059298158195659215
+          }
+        },
+        "per_chain_logZ_same_ellipse": [
+          -664.706349325948,
+          -664.5638744425437,
+          -664.7278375379977
+        ]
+      }
+    ],
+    "seconds": 614.2350308895111,
+    "posterior_likelihoods_recomputed": false,
+    "all_repeated_and_outside_ellipse_states_retained": true,
+    "mcse_note": "Maximum two-fold logZ MCSE, including support Monte Carlo and longer batch-mean checks; not divided by sqrt(2).",
+    "numerical_checks_pass": true
+  }
+}

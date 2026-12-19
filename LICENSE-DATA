@@ -1,0 +1,11 @@
+The data in this repository — models/*/data/, models/*/input/,
+models/*/results/, evidence/ and derived/*/predictive.npz — and the
+documentation are licensed under CC BY 4.0.
+
+You may share and adapt them for any purpose, provided you give appropriate
+credit, link to the license, and indicate whether changes were made.
+
+License deed:  https://creativecommons.org/licenses/by/4.0/
+Legal code:    https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code is MIT licensed; see LICENSE.

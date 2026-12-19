@@ -1,0 +1,161 @@
+{
+  "threads": 10,
+  "cpu_affinity": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "particles_per_panel": [
+    1024,
+    8192,
+    8192,
+    256,
+    1024,
+    512
+  ],
+  "guide_strength": 0.35,
+  "model": "M1ER",
+  "seed": 2026120671,
+  "mean": [
+    0.04736821826415118,
+    0.02654497641903945,
+    0.13227153539157652,
+    -1.63319831930225,
+    -0.40713310240926914,
+    -0.1380915100772308
+  ],
+  "covariance": [
+    [
+      0.0021676750421444593,
+      -0.000236476937315403,
+      -0.00016443768687006874,
+      0.0005940486915603182,
+      0.004787756951071207,
+      0.0009344757796671355
+    ],
+    [
+      -0.000236476937315403,
+      0.001410270180623414,
+      -0.00042057355025641334,
+      -0.0006192161986299342,
+      0.022367938150968898,
+      -0.0013350916996079177
+    ],
+    [
+      -0.00016443768687006874,
+      -0.00042057355025641334,
+      0.0013676550794590057,
+      0.00046293788741731776,
+      -0.008521101644104169,
+      0.0010074684168358205
+    ],
+    [
+      0.0005940486915603182,
+      -0.0006192161986299342,
+      0.00046293788741731776,
+      0.0185945407925473,
+      -0.029560205777772377,
+      -0.0033286233698053415
+    ],
+    [
+      0.004787756951071207,
+      0.022367938150968898,
+      -0.008521101644104169,
+      -0.029560205777772377,
+      3.9533441925248716,
+      0.1049893551737034
+    ],
+    [
+      0.0009344757796671355,
+      -0.0013350916996079177,
+      0.0010074684168358205,
+      -0.0033286233698053415,
+      0.1049893551737034,
+      0.21044774046732276
+    ]
+  ],
+  "initial_z": [
+    -0.001956703437590031,
+    -0.05892897928635014,
+    0.1618727262525529,
+    -1.945940473881472,
+    2.453210271697499,
+    -0.566529054267548
+  ],
+  "warmup": 2000,
+  "max_steps": null,
+  "priors": [
+    {
+      "parameter": "Cas9_C_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "gRNA_D_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "RYR_I_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "parental_contribution_ratio_rho",
+      "distribution": "log-uniform(0.01, 5.0)",
+      "lower": 0.01,
+      "upper": 5.0
+    },
+    {
+      "parameter": "embryo_gRNA_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "embryo_RYR_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    }
+  ],
+  "source_hashes": {
+    "data/model_constants.json": "e574f837652af18782099fd343550b2bb7b9f14fdae933625e59be0d43cb6a19",
+    "data/observations.csv": "8e8d742f863b29c0ec9178a5f17ff96232636e668d5b06bbb1d985e2926d89f9",
+    "data/observations.npz": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+    "data/transition_kernel.npz": "de686285f0ee11fafa4ace38577f403e8753d1f0fdf7450bf12a71fca1024021",
+    "diagnose.py": "249e84fe8a59b6d14a8020f21b476b33b483c0361e6a8b1df3674cc5486abc44",
+    "gene_drive_pf/__init__.py": "553574ff9ed80e5e2a917aae17330b4598266b667a52a04459da59a74275d1ac",
+    "gene_drive_pf/model.py": "2b7ec964ceb6b8eaa907fac20fb9ecb77096ee9e67e4f863c5e70e6e56fc49a9",
+    "input/M1_chain_0.npz": "4bfea201c74b673b584a08dcc146d41e2469a00369b2d3a5c1d6129679db93e3",
+    "input/M1_chain_1.npz": "be77543499118e7318e04d9de9d83b053abefb22347f534196d7a2b75b201146",
+    "input/M1_chain_2.npz": "eb664f2c969c42356b35968d65bad3694fbe7a363545cbbc548007ce5c36c3c8",
+    "input/M1_settings.json": "458a5a54bc1f0e528206052303277c847501ebefe9dd03368dc692f1a7f30137",
+    "model.py": "253abd85080be233cd1afa1c5702c13f81650c9a2d03ab665bd889184a22e428",
+    "model_comparison/__init__.py": "222c19a9a423e73cbb950ef380eb76db9f484d21c62cc18cd1e17fe3a5ec762a",
+    "model_comparison/bayes_core.py": "df81ea365bef74483250805d6eb9e41a8040206e5fd254aa38462cb942eea5de",
+    "model_comparison/full_pf.py": "b7ba197c5c6c7c3c02cbfe6b697eed399415552e682ddc28f47969def43ad9c0",
+    "model_comparison/germline.py": "46c44f5dc74b85cfded3737f868128235ce684e286312acb4d2689f13d687d82",
+    "model_comparison/inference.py": "216c4c5810ab963e414edc5a26fdbc14950292c57497b86c1a6fe86332390642",
+    "model_comparison/model_specs.py": "0b65498f28729f269d1247af6eadeea757695caa31d0434ae8e4586d131fd369",
+    "model_comparison/parallel_pf.py": "283381f3dd23f30d1b66189f4dd76834ca787b9ef82556a4134b7fea9ab39ebf",
+    "model_comparison/pmmh_core.py": "caa4730ae16f39c3bccf62d72be9f7800bda89ab9cce347fd7224930c0bf4e64",
+    "prepare.py": "6e3202796c9b2c1ab12f4242282e49eb68289d35278bde9d3cb61b93fd23d98f",
+    "run_all.py": "d17606d461e3b3b4b293be0de80b01ee5da4c01ae68602184dab572b96ab9eb3",
+    "run_chain.py": "887d67b0986a7e36d6cc59e495be625ad826445f5543063472d89110aba0c021"
+  },
+  "G0_multiplier": 1.0,
+  "embryo_rates_apply_from_G0": true,
+  "all_generations_in_likelihood": true,
+  "proposal": "fixed 60% conditional t7, 20% independent t7, 20% Gaussian joint random walk"
+}

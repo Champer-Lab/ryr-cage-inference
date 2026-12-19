@@ -1,0 +1,9 @@
+# The archive is hash-addressed: line endings are preserved exactly as stored,
+# so that MANIFEST.sha256 verifies after a clone on any platform.
+* -text
+
+*.npz binary
+*.xlsx binary
+*.xlsm binary
+*.pdf binary
+*.png binary

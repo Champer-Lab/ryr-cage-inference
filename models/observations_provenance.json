@@ -1,0 +1,611 @@
+{
+  "authoritative_workbook": "Amplicon_Sequencing_Source_Data.xlsm",
+  "authoritative_sha256": "12436258edd9822068215e34ba39bbc6109572a7fece8fb233662bb00dac3bff",
+  "applied": true,
+  "sheet": "Summary",
+  "rounding": "largest remainder after normalization to 100",
+  "model_reports": [
+    {
+      "model": "Simple",
+      "old_npz_sha256": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+      "old_csv_sha256": "8e8d742f863b29c0ec9178a5f17ff96232636e668d5b06bbb1d985e2926d89f9",
+      "changes": [
+        {
+          "cage": "CK-1",
+          "csv_cage": "control_1",
+          "generation": 9,
+          "old": [
+            43,
+            57,
+            0
+          ],
+          "new": [
+            41,
+            59,
+            0
+          ]
+        }
+      ],
+      "new_npz_sha256": "eca820b2f08db744edae8ab2e5620c0a3370efcdf26ab705527cdbacf5c4689b",
+      "new_csv_sha256": "fceaf2a53640602aaa2b0dfed2b7be4f6671512d0d19ae2c8475ac1f4a4cc1c2"
+    },
+    {
+      "model": "G0-separate",
+      "old_npz_sha256": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+      "old_csv_sha256": "8e8d742f863b29c0ec9178a5f17ff96232636e668d5b06bbb1d985e2926d89f9",
+      "changes": [
+        {
+          "cage": "CK-1",
+          "csv_cage": "control_1",
+          "generation": 9,
+          "old": [
+            43,
+            57,
+            0
+          ],
+          "new": [
+            41,
+            59,
+            0
+          ]
+        }
+      ],
+      "new_npz_sha256": "eca820b2f08db744edae8ab2e5620c0a3370efcdf26ab705527cdbacf5c4689b",
+      "new_csv_sha256": "fceaf2a53640602aaa2b0dfed2b7be4f6671512d0d19ae2c8475ac1f4a4cc1c2"
+    },
+    {
+      "model": "Bdom",
+      "old_npz_sha256": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+      "old_csv_sha256": "8e8d742f863b29c0ec9178a5f17ff96232636e668d5b06bbb1d985e2926d89f9",
+      "changes": [
+        {
+          "cage": "CK-1",
+          "csv_cage": "control_1",
+          "generation": 9,
+          "old": [
+            43,
+            57,
+            0
+          ],
+          "new": [
+            41,
+            59,
+            0
+          ]
+        }
+      ],
+      "new_npz_sha256": "eca820b2f08db744edae8ab2e5620c0a3370efcdf26ab705527cdbacf5c4689b",
+      "new_csv_sha256": "fceaf2a53640602aaa2b0dfed2b7be4f6671512d0d19ae2c8475ac1f4a4cc1c2"
+    },
+    {
+      "model": "G0+Bdom",
+      "old_npz_sha256": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+      "old_csv_sha256": "8e8d742f863b29c0ec9178a5f17ff96232636e668d5b06bbb1d985e2926d89f9",
+      "changes": [
+        {
+          "cage": "CK-1",
+          "csv_cage": "control_1",
+          "generation": 9,
+          "old": [
+            43,
+            57,
+            0
+          ],
+          "new": [
+            41,
+            59,
+            0
+          ]
+        }
+      ],
+      "new_npz_sha256": "eca820b2f08db744edae8ab2e5620c0a3370efcdf26ab705527cdbacf5c4689b",
+      "new_csv_sha256": "fceaf2a53640602aaa2b0dfed2b7be4f6671512d0d19ae2c8475ac1f4a4cc1c2"
+    }
+  ],
+  "frequencies": [
+    {
+      "generation": 1,
+      "cage": "GD-1",
+      "frequencies": {
+        "M4755": 0.12965695505081035,
+        "I4755": 0.8030731472661158,
+        "NHEJ": 0.06726989768307387
+      },
+      "counts": [
+        13,
+        80,
+        7
+      ]
+    },
+    {
+      "generation": 1,
+      "cage": "GD-2",
+      "frequencies": {
+        "M4755": 0.33654092467558044,
+        "I4755": 0.5977399930406884,
+        "NHEJ": 0.06571908228373119
+      },
+      "counts": [
+        34,
+        60,
+        6
+      ]
+    },
+    {
+      "generation": 1,
+      "cage": "GD-3",
+      "frequencies": {
+        "M4755": 0.5009416324237661,
+        "I4755": 0.4712136188907194,
+        "NHEJ": 0.027844748685514464
+      },
+      "counts": [
+        50,
+        47,
+        3
+      ]
+    },
+    {
+      "generation": 1,
+      "cage": "CK-1",
+      "frequencies": {
+        "M4755": 0.70317721695567,
+        "I4755": 0.29682278304433,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        70,
+        30,
+        0
+      ]
+    },
+    {
+      "generation": 1,
+      "cage": "CK-2",
+      "frequencies": {
+        "M4755": 0.5643440327143378,
+        "I4755": 0.43565596728566225,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        56,
+        44,
+        0
+      ]
+    },
+    {
+      "generation": 1,
+      "cage": "CK-3",
+      "frequencies": {
+        "M4755": 0.5342891541127079,
+        "I4755": 0.4657108458872921,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        53,
+        47,
+        0
+      ]
+    },
+    {
+      "generation": 3,
+      "cage": "GD-1",
+      "frequencies": {
+        "M4755": 0.05050284422001189,
+        "I4755": 0.8561910476854342,
+        "NHEJ": 0.09330610809455395
+      },
+      "counts": [
+        5,
+        86,
+        9
+      ]
+    },
+    {
+      "generation": 3,
+      "cage": "GD-2",
+      "frequencies": {
+        "M4755": 0.2544072888620422,
+        "I4755": 0.6806472781561271,
+        "NHEJ": 0.06494543298183064
+      },
+      "counts": [
+        25,
+        68,
+        7
+      ]
+    },
+    {
+      "generation": 3,
+      "cage": "GD-3",
+      "frequencies": {
+        "M4755": 0.12713652053070737,
+        "I4755": 0.8027491880428157,
+        "NHEJ": 0.07011429142647696
+      },
+      "counts": [
+        13,
+        80,
+        7
+      ]
+    },
+    {
+      "generation": 3,
+      "cage": "CK-1",
+      "frequencies": {
+        "M4755": 0.5683696506861556,
+        "I4755": 0.43163034931384436,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        57,
+        43,
+        0
+      ]
+    },
+    {
+      "generation": 3,
+      "cage": "CK-2",
+      "frequencies": {
+        "M4755": 0.6044357635819076,
+        "I4755": 0.39556423641809235,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        60,
+        40,
+        0
+      ]
+    },
+    {
+      "generation": 3,
+      "cage": "CK-3",
+      "frequencies": {
+        "M4755": 0.46717897366455247,
+        "I4755": 0.5328210263354476,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        47,
+        53,
+        0
+      ]
+    },
+    {
+      "generation": 5,
+      "cage": "GD-1",
+      "frequencies": {
+        "M4755": 0.01870527419953657,
+        "I4755": 0.8965405713687374,
+        "NHEJ": 0.08475415443172604
+      },
+      "counts": [
+        2,
+        90,
+        8
+      ]
+    },
+    {
+      "generation": 5,
+      "cage": "GD-2",
+      "frequencies": {
+        "M4755": 0.1286535870180439,
+        "I4755": 0.7730552426153322,
+        "NHEJ": 0.09829117036662387
+      },
+      "counts": [
+        13,
+        77,
+        10
+      ]
+    },
+    {
+      "generation": 5,
+      "cage": "GD-3",
+      "frequencies": {
+        "M4755": 0.056696254529881376,
+        "I4755": 0.9168071802100597,
+        "NHEJ": 0.02649656526005888
+      },
+      "counts": [
+        6,
+        92,
+        2
+      ]
+    },
+    {
+      "generation": 5,
+      "cage": "CK-1",
+      "frequencies": {
+        "M4755": 0.4174785043602743,
+        "I4755": 0.5825214956397257,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        42,
+        58,
+        0
+      ]
+    },
+    {
+      "generation": 5,
+      "cage": "CK-2",
+      "frequencies": {
+        "M4755": 0.4295879478994807,
+        "I4755": 0.5704120521005193,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        43,
+        57,
+        0
+      ]
+    },
+    {
+      "generation": 5,
+      "cage": "CK-3",
+      "frequencies": {
+        "M4755": 0.4908869395319775,
+        "I4755": 0.5091130604680225,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        49,
+        51,
+        0
+      ]
+    },
+    {
+      "generation": 7,
+      "cage": "GD-1",
+      "frequencies": {
+        "M4755": 0.0003521643223114029,
+        "I4755": 0.9276029766850722,
+        "NHEJ": 0.07204485899261638
+      },
+      "counts": [
+        0,
+        93,
+        7
+      ]
+    },
+    {
+      "generation": 7,
+      "cage": "GD-2",
+      "frequencies": {
+        "M4755": 0.08185473131859346,
+        "I4755": 0.8433060158129561,
+        "NHEJ": 0.0748392528684505
+      },
+      "counts": [
+        8,
+        84,
+        8
+      ]
+    },
+    {
+      "generation": 7,
+      "cage": "GD-3",
+      "frequencies": {
+        "M4755": 0.02439557110913692,
+        "I4755": 0.942534292631861,
+        "NHEJ": 0.03307013625900219
+      },
+      "counts": [
+        3,
+        94,
+        3
+      ]
+    },
+    {
+      "generation": 7,
+      "cage": "CK-1",
+      "frequencies": {
+        "M4755": 0.4029248325086807,
+        "I4755": 0.5970751674913193,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        40,
+        60,
+        0
+      ]
+    },
+    {
+      "generation": 7,
+      "cage": "CK-2",
+      "frequencies": {
+        "M4755": 0.5497963891662333,
+        "I4755": 0.45020361083376675,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        55,
+        45,
+        0
+      ]
+    },
+    {
+      "generation": 7,
+      "cage": "CK-3",
+      "frequencies": {
+        "M4755": 0.4389544852332021,
+        "I4755": 0.5610455147667979,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        44,
+        56,
+        0
+      ]
+    },
+    {
+      "generation": 9,
+      "cage": "GD-1",
+      "frequencies": {
+        "M4755": 0.00041986270118111465,
+        "I4755": 0.9661882956645894,
+        "NHEJ": 0.03339184163422949
+      },
+      "counts": [
+        0,
+        97,
+        3
+      ]
+    },
+    {
+      "generation": 9,
+      "cage": "GD-2",
+      "frequencies": {
+        "M4755": 0.06848252379982435,
+        "I4755": 0.877644648369576,
+        "NHEJ": 0.05387282783059962
+      },
+      "counts": [
+        7,
+        88,
+        5
+      ]
+    },
+    {
+      "generation": 9,
+      "cage": "GD-3",
+      "frequencies": {
+        "M4755": 8.388776395718831e-05,
+        "I4755": 0.9049599845723653,
+        "NHEJ": 0.09495612766367756
+      },
+      "counts": [
+        0,
+        91,
+        9
+      ]
+    },
+    {
+      "generation": 9,
+      "cage": "CK-1",
+      "frequencies": {
+        "M4755": 0.413078794870969,
+        "I4755": 0.586921205129031,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        41,
+        59,
+        0
+      ]
+    },
+    {
+      "generation": 9,
+      "cage": "CK-2",
+      "frequencies": {
+        "M4755": 0.4317060482764306,
+        "I4755": 0.5682939517235693,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        43,
+        57,
+        0
+      ]
+    },
+    {
+      "generation": 9,
+      "cage": "CK-3",
+      "frequencies": {
+        "M4755": 0.38118655863853035,
+        "I4755": 0.6188134413614697,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        38,
+        62,
+        0
+      ]
+    },
+    {
+      "generation": 12,
+      "cage": "GD-1",
+      "frequencies": {
+        "M4755": 0.00021047742085323191,
+        "I4755": 0.9757277599557433,
+        "NHEJ": 0.024061762623403475
+      },
+      "counts": [
+        0,
+        98,
+        2
+      ]
+    },
+    {
+      "generation": 12,
+      "cage": "GD-2",
+      "frequencies": {
+        "M4755": 0.013058335859795728,
+        "I4755": 0.8795812250710795,
+        "NHEJ": 0.10736043906912482
+      },
+      "counts": [
+        1,
+        88,
+        11
+      ]
+    },
+    {
+      "generation": 12,
+      "cage": "GD-3",
+      "frequencies": {
+        "M4755": 0.00020930572007440756,
+        "I4755": 0.9348416605287663,
+        "NHEJ": 0.06494903375115936
+      },
+      "counts": [
+        0,
+        93,
+        7
+      ]
+    },
+    {
+      "generation": 12,
+      "cage": "CK-1",
+      "frequencies": {
+        "M4755": 0.3776080958711082,
+        "I4755": 0.6223919041288918,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        38,
+        62,
+        0
+      ]
+    },
+    {
+      "generation": 12,
+      "cage": "CK-2",
+      "frequencies": {
+        "M4755": 0.414009702244555,
+        "I4755": 0.585990297755445,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        41,
+        59,
+        0
+      ]
+    },
+    {
+      "generation": 12,
+      "cage": "CK-3",
+      "frequencies": {
+        "M4755": 0.49747237289481844,
+        "I4755": 0.5025276271051816,
+        "NHEJ": 0.0
+      },
+      "counts": [
+        50,
+        50,
+        0
+      ]
+    }
+  ]
+}

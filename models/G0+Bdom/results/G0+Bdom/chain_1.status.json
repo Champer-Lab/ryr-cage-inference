@@ -1,0 +1,30 @@
+{
+  "model": "G0Bdom",
+  "updated": "2026-12-10T19:47:47+08:00",
+  "host": "4c2c72938bdf",
+  "pid": 3650462,
+  "state": "paused",
+  "stage": "formal",
+  "chain": 1,
+  "iterations": 40828,
+  "warmup": 2000,
+  "retained": 38828,
+  "acceptance": 0.26871264818261975,
+  "mean_step_seconds": 1.770354014087114,
+  "seconds": 72541.62393202167,
+  "threads": 10,
+  "cpu_affinity": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "zero_likelihood": 0,
+  "remaining_seconds": 15922.202793121338
+}

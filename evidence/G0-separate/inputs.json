@@ -1,0 +1,83 @@
+{
+  "source": "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER",
+  "source_chain_sha256": {
+    "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_0.npz": "56ebf9fc3137ffd14ff459f20e1d95635e4da879427d31f4ef1102a906d1f1ac",
+    "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_1.npz": "b3ecfa52ebe763a9e4b4c07f6cb059168fd8cf15990f29baafc729ff154b4b62",
+    "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/chain_2.npz": "6a6690ae02d3b32fd7a157382a6151069948db945a676bfe765598429672992f"
+  },
+  "settings_sha256": {
+    "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/settings_chain_0.json": "5200093ee77f11adfeb65f17bcc93fd947569c6e5b579406fd77eef778bd3984",
+    "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/settings_chain_1.json": "ff99a09848ea6eb8b0cf9d0a7bf71c317ddf1df33e64cdaeabdbf92d12b8df6b",
+    "original-cluster/current_pf/simple_G0_separate_reproducible_20261207/models/M2ER/results/M2ER/settings_chain_2.json": "4a401636124fd3f214acb7d7419e72f2505118119e8aa2abceb73ba03e0834f6"
+  },
+  "retained_available_per_chain": [
+    27486,
+    27679,
+    28388
+  ],
+  "retained_used_per_chain": 27486,
+  "particles_per_panel": [
+    512,
+    8192,
+    4096,
+    128,
+    1024,
+    512
+  ],
+  "guide_strength": 0.35,
+  "support_draws_per_fold_radius": 256,
+  "workers": 1,
+  "threads_per_worker": 1,
+  "host": "4c2c72938bdf",
+  "prior_rows": [
+    {
+      "parameter": "Cas9_C_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "gRNA_D_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "RYR_I_per_copy_fitness",
+      "distribution": "log-uniform(0.25, 4.0)",
+      "lower": 0.25,
+      "upper": 4.0
+    },
+    {
+      "parameter": "parental_contribution_ratio_rho",
+      "distribution": "log-uniform(0.01, 5.0)",
+      "lower": 0.01,
+      "upper": 5.0
+    },
+    {
+      "parameter": "embryo_gRNA_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "embryo_RYR_WT_to_R",
+      "distribution": "Uniform(0, 1)",
+      "lower": 0.0,
+      "upper": 1.0
+    },
+    {
+      "parameter": "shared_all_cages_G0_gRNA_carrier_factor",
+      "distribution": "log-uniform(0.25, 40.0)",
+      "lower": 0.25,
+      "upper": 40.0
+    }
+  ],
+  "fixed_G0_multiplier": null,
+  "adapter": "append G0=1 only for Simple; G0-separate uses the original seven-parameter evaluator",
+  "data_sha256": {
+    "observations.npz": "61e463fd69de9a622d72c647beedf47fe5fb7a8caeabe834c1b820491d1a538d",
+    "transition_kernel.npz": "de686285f0ee11fafa4ace38577f403e8753d1f0fdf7450bf12a71fca1024021",
+    "model_constants.json": "e574f837652af18782099fd343550b2bb7b9f14fdae933625e59be0d43cb6a19"
+  }
+}
