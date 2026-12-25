@@ -15,6 +15,7 @@ venv/
 /validation/
 /fresh_derived/
 /runs/
+/supplementary_methods/build/
 /derived/**
 !/derived/*/
 !/derived/*/predictive.npz

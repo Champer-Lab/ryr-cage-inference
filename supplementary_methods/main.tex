@@ -1,0 +1,486 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{xcolor}
+\definecolor{doiLink}{HTML}{467886}
+\definecolor{ruleGray}{HTML}{CCCCCC}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=black,
+  urlcolor=doiLink
+]{hyperref}
+\usepackage[
+  backend=biber,
+  style=nature,
+  sorting=none,
+  giveninits=true
+]{biblatex}
+\addbibresource{references.bib}
+
+% Italics for genes and alleles; upright for Cas9, gRNA, generations, model names, and abbreviations.
+\DeclareRobustCommand{\gene}[1]{\ifmmode\mathit{#1}\else\textit{#1}\fi}
+\DeclareRobustCommand{\RyRmut}{\gene{RyR\textsuperscript{I4755}}}
+\pdfstringdefDisableCommands{\def\gene#1{#1}\def\RyRmut{RyR I4755}}
+
+% Number sections and subsections and include both in the table of contents; inline headings for paragraphs.
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.35em plus 0.2em minus 0.1em}{0.45em}
+\titlespacing*{\subsection}{0pt}{1.05em plus 0.15em minus 0.1em}{0.35em}
+\titlespacing*{\paragraph}{0pt}{0.65em plus 0.15em minus 0.1em}{0.6em}
+
+% Compact table of contents layout.
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+
+% Number equations S1.1, S2.1, ... by section.
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{S\arabic{section}.\arabic{equation}}
+\defbibheading{bibliography}[References]{%
+  \section*{#1}\markboth{#1}{#1}\addcontentsline{toc}{section}{#1}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\renewcommand{\subsectionmark}[1]{\markright{#1}}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,justification=raggedright,singlelinecheck=false,skip=5pt}
+\captionsetup[table]{position=top}
+\AtBeginEnvironment{table}{\renewcommand{\arraystretch}{1.22}}
+
+% Nature/EndNote bibliography formatting: superscript citations, flush-left numbers, 0.5 in hanging indent.
+\renewcommand*{\supercitedelim}{\addcomma}
+\renewcommand*{\superciterangedelim}{-}
+\renewcommand*{\bibrangedash}{-}
+\renewcommand*{\bibfont}{\normalfont\small\linespread{1.05}\selectfont}
+\DeclareFieldFormat[inproceedings]{title}{#1}
+\DeclareFieldFormat{labelnumberwidth}{#1}
+\defbibenvironment{bibliography}
+  {\list{\printfield{labelnumber}}{%
+     \setlength{\leftmargin}{0.5in}\setlength{\labelwidth}{0.5in}%
+     \setlength{\labelsep}{0pt}\setlength{\itemsep}{2pt}%
+     \setlength{\parsep}{0pt}\setlength{\topsep}{0pt}%
+     \renewcommand*{\makelabel}[1]{##1\hfil}}%
+   \raggedright\interlinepenalty=10000}
+  {\endlist}{\item}
+% Output clickable full DOI URL after year and period.
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{\underline{https://doi.org/#1}}}
+\renewbibmacro*{finentry}{%
+  \iffieldundef{doi}{}{%
+    \setunit{\addperiod\space}\printfield{doi}%
+    \renewcommand*{\finentrypunct}{}}%
+  \finentry}
+
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\clip}{\operatorname{clip}}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\med}{med}
+\newcommand{\BF}{\mathrm{BF}}
+\newcommand{\ESS}{\operatorname{ESS}}
+\newcommand{\Rhat}{\widehat{R}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+\newcommand{\MAE}{\mathrm{MAE}}
+
+\renewcommand{\tablename}{Table}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\newcommand{\papertitle}{Genetic engineering of insecticide susceptibility through gene drive}
+\newcommand{\docsubtitle}{Supplementary Methods}
+\title{\papertitle}
+\hypersetup{pdftitle={\docsubtitle: \papertitle}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  {\raggedright\normalfont\Large\bfseries\@title\par}%
+  \vspace{4pt}%
+  {\raggedright\normalfont\large\bfseries\color{black!75}\docsubtitle\par}%
+  \vspace{6pt}{\color{ruleGray}\hrule height 0.6pt}\vspace{10pt}}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begingroup
+\linespread{1.15}\selectfont
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\parskip}{0.35em}
+\setlength{\abovedisplayskip}{0.55em}\setlength{\belowdisplayskip}{0.55em}
+
+We construct a population-genetic and state-space model to perform Bayesian inference of fitness parameters in the cage study. Specifically, we assess the relative fitness of Cas9, the gRNA drive cassette, and \RyRmut{} from fluorescence and sequencing observations in the \textit{Drosophila melanogaster} cage populations. We quantify parameter uncertainty and evaluate whether apparent fitness advantages can be explained by first-generation release effects or strain-level genetic background differences.
+
+\vspace{0.4em}
+{\hypersetup{linkcolor=black}\tableofcontents}
+\clearpage
+
+\section{Population-Genetic Model}\label{sec:model}
+
+\paragraph{Genotype specification.}
+The model tracks three loci distributed across two autosomes of \textit{D.\ melanogaster}:
+\begin{enumerate}[leftmargin=2em,itemsep=0.15em,topsep=0.25em,parsep=0pt]
+  \item \textbf{Cas9 locus} (chromosome~3): two alleles, wild-type ($\gene{WT}$) and Cas9 ($\gene{C}$).
+  \item \textbf{gRNA drive-cassette locus} (chromosome~2): three alleles, wild-type ($\gene{G_{WT}}$), gRNA drive cassette ($\gene{D}$), and resistance allele ($\gene{G_R}$).
+  \item \textbf{\gene{RyR} target locus} (chromosome~2): three alleles, wild-type ($\gene{Y_{WT}}$), the sensitizing allele \RyRmut{} ($\gene{I}$), and resistance allele ($\gene{Y_R}$).
+\end{enumerate}
+
+The \gene{Msp300} locus carrying the gRNA drive cassette is linked to the \gene{RyR} target locus, separated by approximately 44~cM on FlyBase genetic maps\supercite{FlyBaseMsp300Map,FlyBaseRyRMap}. The Cas9 locus segregates independently of both chromosome~2 loci.
+
+Throughout, $g$ denotes an individual's genotype across the modeled loci. Let $z_{c,t,s,g}$ be the integer number of adults of sex $s$ and genotype $g$ in cage $c$ at generation $t$, $z_{c,t}$ be the matrix of these counts, and $N_{c,t}$ be the total adult census size in that generation. The parental reproductive weight of a genotype $g$ is denoted by $w_{t-1}(g)$ and defined in Eq.~\eqref{eq:fitness}.
+
+\paragraph{Parental reproductive contributions.}
+Reproductive output often varies substantially among individuals. For a fixed census size, genetic drift intensifies when most offspring descend from a small subset of parents. Classical population genetics summarizes the strength of genetic drift via the effective population size ($N_e$)\supercite{Bollback2008}, which in \textit{Drosophila} cage experiments (and most other real populations) tends to be markedly smaller than the census adult count\supercite{Liu2019,Champer2020Haplo,Yang2022Multiplex}.
+
+For each parental sex ($s \in \{\mathrm{f}, \mathrm{m}\}$), we compute the expected reproductive contribution share $p_{s,g}$ from adult genotype counts and reproductive weights, and model overdispersed reproductive variance relative to these expectations via multinomial sampling with replacement. Denoting the total number of parental draws by $K_s$ and the realized count of draws from genotype $g$ by $A_{s,g}$, we set
+\begin{equation}\label{eq:parental}
+  \begin{aligned}
+  p_{s,g} &= \frac{z_{c,t-1,s,g}\,w_{t-1}(g)}{\sum_{g'} z_{c,t-1,s,g'}\,w_{t-1}(g')}, \\
+  K_s &= \max\!\left\{1,\,\operatorname{randomround}\!\left(\rho N_{c,t-1,s}\right)\right\},
+  \qquad A_s \sim \operatorname{Multinomial}(K_s, p_s),
+  \end{aligned}
+\end{equation}
+where $N_{c,t-1,s} = \sum_{g} z_{c,t-1,s,g}$ is the adult count of sex $s$ at generation $t-1$, $\rho > 0$ is the parental contribution scale parameter governing the number of draws relative to census size, and $\operatorname{randomround}(y)$ rounds $y$ upward with probability equal to its fractional part and downward otherwise.
+
+\paragraph{Gamete genotype distribution.}
+For each parental genotype drawn $A_{s,g}$ times, gametes are sampled from its precomputed germline gamete distribution $M_s(\cdot \mid g)$ according to $\operatorname{Multinomial}(A_{s,g}, M_s(\cdot \mid g))$. The Cas9 locus on chromosome~3 segregates in a Mendelian fashion, whereas the gRNA and \gene{RyR} loci on chromosome~2 recombine with sex-specific probabilities. To account for undetected multiple crossovers when converting the chromosome~2 linkage distance into a two-locus recombination fraction, we used the Kosambi mapping function\supercite{Kosambi1944}
+\begin{equation}\label{eq:kosambi}
+  r_{\mathrm{f}} = \frac{1}{2}\tanh(2d), \qquad d = 0.44~\text{M} \quad (44~\text{cM}),
+\end{equation}
+which gives $r_{\mathrm{f}} = 0.3532096602$ in females and $r_{\mathrm{m}} = 0$ in males (no recombination in \textit{Drosophila} males). Thus each parental and recombinant female gamete branch has probability $(1-r_{\mathrm{f}})/2$ and $r_{\mathrm{f}}/2$, respectively.
+
+Germline allelic conversion occurs exclusively in ``active'' parents carrying at least one copy of both $\gene{C}$ and $\gene{D}$, converting wild-type alleles ($\gene{G_{WT}}$ or $\gene{Y_{WT}}$) into the corresponding drive or \gene{RyR} sensitive alleles ($\gene{D}$ or $\gene{I}$). Specifically, in active $\gene{G_{WT}/D}$ parents, $\gene{G_{WT}}$ is converted to $\gene{D}$ via homology-directed repair (HDR) with sex-specific probability $h_{G,s}$ and forms $\gene{G_R}$ with probability $1 - h_{G,s}$. At the \gene{RyR} locus, in active $\gene{Y_{WT}/I}$ parents, $\gene{Y_{WT}}$ is converted to $\gene{I}$ with probability $h_Y$ and forms $\gene{Y_R}$ with probability $1 - h_Y$; in active parents lacking $\gene{I}$, all cleaved $\gene{Y_{WT}}$ alleles become $\gene{Y_R}$. The model assumes $100\%$ germline Cas9 cleavage. $h_{G,s}$ values are fixed from sex-specific single-generation transmission crosses, and $h_Y$ is fixed from female sequencing data and applied to both sexes (Table~\ref{tab:fixed_params}).
+
+\paragraph{Zygote genotype distribution.}
+Maternally deposited Cas9\slash gRNA complexes in oocytes of active females can continue cleaving paternally and maternally inherited wild-type target alleles during early embryogenesis\supercite{Champer2017,Champer2018}. Beginning with the $\mathrm{G}_0 \to \mathrm{G}_1$ transition, maternal-effect embryo resistance conversion is applied solely to progeny of active females, converting $\gene{G_{WT}}$ to $\gene{G_R}$ with probability $e_D$ and $\gene{Y_{WT}}$ to $\gene{Y_R}$ with probability $e_Y$. After removing embryonic-lethal $\gene{Y_R/Y_R}$ homozygotes, the remaining genotype probabilities are renormalized to yield the viable offspring genotype distribution $\pi_{c,t}$.
+
+\paragraph{Offspring adult counts.}
+Conditioned on the observed adult census size $N_{c,t}$ at generation $t$, sex-pooled offspring genotype counts are drawn from a multinomial distribution and partitioned by sex via independent binomial draws assuming a $1:1$ sex ratio:
+\begin{equation}\label{eq:sex_split}
+  \tilde z_{c,t} \sim \operatorname{Multinomial}\!\left(N_{c,t},\, \pi_{c,t}\right),
+  \qquad z_{c,t,\mathrm{f},g} \sim \operatorname{Binomial}\!\left(\tilde z_{c,t,g},\, \tfrac{1}{2}\right),
+  \qquad z_{c,t,\mathrm{m},g} = \tilde z_{c,t,g} - z_{c,t,\mathrm{f},g}.
+\end{equation}
+
+\paragraph{Single-generation transition probability.}
+Let $Z_{c,t}$ denote the random matrix taking values $z_{c,t}$. Combining the steps above defines the single-generation Markov transition probability:
+\begin{equation}\label{eq:transition}
+  f_\theta(z_{c,t}\mid z_{c,t-1}) \equiv \Pr\nolimits_\theta\!\left(Z_{c,t}=z_{c,t}\mid Z_{c,t-1}=z_{c,t-1}\right).
+\end{equation}
+
+\section{State-Space Model and Likelihood}\label{sec:trans_obs}
+
+\paragraph{Cage observations.}
+The cage experiment comprises six independently evolving populations: three drive cages harboring Cas9 ($\mathrm{drive}_1$--$\mathrm{drive}_3$) and three control cages lacking Cas9 ($\mathrm{control}_1$--$\mathrm{control}_3$), propagated from $\mathrm{G}_0$ through $\mathrm{G}_{12}$. In every generation, adults from the same cohort were scored for Cas9 and gRNA fluorescence, providing marginal counts of $\gene{C}$ and $\gene{D}$ carriers (individual double-positive counts were not recorded). In addition, post-oviposition adults were sampled at selected generations ($\mathrm{G}_1$, $\mathrm{G}_3$, $\mathrm{G}_5$, $\mathrm{G}_7$, $\mathrm{G}_9$, and $\mathrm{G}_{12}$) for amplicon deep sequencing to quantify relative allele frequencies at the \gene{RyR} locus.
+
+\begin{samepage}
+\paragraph{State-space model.}
+Because fluorescence counts and pooled sequencing do not uniquely identify individual multi-locus genotype counts, we treat the adult genotype-by-sex count matrix as the latent state and the fluorescence and sequencing summaries as observations. Suppressing the cage index $c$, the state-space model (SSM) takes the form\par
+\end{samepage}
+\begin{equation}\label{eq:ssm}
+  \setlength{\jot}{0.15em}
+  \begin{aligned}
+    z_0 &\sim \mu_\theta(\cdot), && \text{(initial distribution),}\\
+    z_t \mid z_{t-1} &\sim f_\theta(\cdot\mid z_{t-1}), && \text{(state transition),}\\
+    x_t \mid z_t &\sim g_\theta(\cdot\mid z_t), && \text{(observation distribution),}
+  \end{aligned}
+\end{equation}
+where $\theta$ denotes the vector of model parameters. State transitions are first-order Markov with kernel $f_\theta$ given by Eq.~\eqref{eq:transition}, and the observation density $g_\theta$ depends only on the contemporaneous latent state.
+
+In this study, the latent state of cage $c$ at generation $t$ ($0 \le t \le T = 12$) is $z_{c,t}=\{z_{c,t,s,g}\}$ satisfying $\sum_{s,g}z_{c,t,s,g}=N_{c,t}$, and the observation vector is $x_{c,t}=(x_{c,t}^F,x_{c,t}^R)$ (or $x_{c,t}^F$ alone when sequencing was not performed). The initial state $z_{c,0}$ is deterministic. Each cage was founded at $\mathrm{G}_0$ with $N_{c,0} = 120$ adults (45 wild-type and 15 released individuals of each sex). Wild-type founders carry $\gene{WT/WT;\allowbreak\,G_{WT}-Y_{WT}/G_{WT}-Y_{WT}}$. Released founders in drive cages carry $\gene{C/WT;\allowbreak\,D-I/G_{WT}-Y_{WT}}$ (with $\gene{D}$ and $\gene{I}$ in \textit{cis} linkage), whereas released founders in control cages carry the same chromosome~2 genotype without Cas9.
+
+\paragraph{Conditional probability of fluorescence counts.}
+Write $z=z_{c,t}$ and $N=N_{c,t}$, and let $C(z)$ and $D(z)$ denote the true numbers of Cas9- and gRNA-positive adults in the cohort. All adults were scored for Cas9 fluorescence ($n_C=N$), yielding $c_{\mathrm{obs}}$ positives. Incomplete gRNA scoring occurred only in $\mathrm{drive}_1$ at $\mathrm{G}_1$ ($3$ unscored adults) and $\mathrm{drive}_3$ at $\mathrm{G}_3$ ($5$ unscored adults); among the $n_D$ scored individuals, $d_{\mathrm{obs}}$ were gRNA-positive. Modeling the $n_D$ scored individuals as a simple random sample without replacement from the cohort gives
+\begin{equation}\label{eq:fluo_cond}
+  g_F(x_{c,t}^F\mid z)
+  = \1\!\left(C(z)=c_{\mathrm{obs}}\right)
+    \frac{\binom{D(z)}{d_{\mathrm{obs}}}\binom{N-D(z)}{n_D-d_{\mathrm{obs}}}}{\binom{N}{n_D}}.
+\end{equation}
+When scoring is complete ($n_D=N$), both marginal fluorescence counts are deterministically fixed by $z$: $g_F=1$ if $C(z)=c_{\mathrm{obs}}$ and $D(z)=d_{\mathrm{obs}}$, and $g_F=0$ otherwise.
+
+\paragraph{Conditional probability of sequencing counts.}
+At each sequenced generation ($\mathrm{G}_1$, $\mathrm{G}_3$, $\mathrm{G}_5$, $\mathrm{G}_7$, $\mathrm{G}_9$, and $\mathrm{G}_{12}$), 50 diploid adults per cage were pooled for amplicon sequencing. Observed allele frequencies were converted to integer allele counts $x_{c,t}^R = (x_{\gene{W}}, x_{\gene{I}}, x_{\gene{R}})$ summing to $m = 100$ allele copies via the largest-remainder method. Given total population copy numbers $H = (H_{\gene{W}}, H_{\gene{I}}, H_{\gene{R}})$ induced by $z_{c,t}$ (with $H_{\gene{W}} + H_{\gene{I}} + H_{\gene{R}} = 2N_{c,t}$), the sequencing likelihood is modeled by a multivariate hypergeometric distribution:
+\begin{equation}\label{eq:ryr_lik}
+  g_R\!\left(x_{c,t}^{R} \mid z_{c,t}\right)
+  = \frac{\binom{H_{\gene{W}}}{x_{\gene{W}}}\binom{H_{\gene{I}}}{x_{\gene{I}}}\binom{H_{\gene{R}}}{x_{\gene{R}}}}{\binom{2N_{c,t}}{m}}\,
+    \1\!\left(x_{\gene{W}} \le H_{\gene{W}},\; x_{\gene{I}} \le H_{\gene{I}},\; x_{\gene{R}} \le H_{\gene{R}}\right),
+\end{equation}
+with $g_R=1$ in unsequenced generations.
+
+\paragraph{Joint observation probability.}
+Assuming fluorescence and sequencing observations are conditionally independent given $z_{c,t}$, the joint observation probability is the product of Eqs.~\eqref{eq:fluo_cond} and~\eqref{eq:ryr_lik}:
+\begin{equation}\label{eq:obs_joint}
+  g_\theta(x_{c,t}\mid z_{c,t})
+  = g_F(x_{c,t}^F\mid z_{c,t})\,g_R(x_{c,t}^R\mid z_{c,t}).
+\end{equation}
+
+\paragraph{Joint marginal likelihood.}
+Given initial states $z_{c,0}$ and parameters $\theta$, the six cages are conditionally independent. Summing over all latent trajectories $z_{c,1:T}$ within each cage and multiplying across cages yields the following joint marginal likelihood:
+\begin{equation}\label{eq:ssm_lik}
+  L(x \mid \theta)
+  = \prod_{c=1}^{6} \sum_{z_{c,1:T}} \prod_{t=1}^{T}
+    f_{\theta}(z_{c,t} \mid z_{c,t-1})\, g_{\theta}(x_{c,t} \mid z_{c,t}).
+\end{equation}
+
+\section{Parameter Estimation via PMMH}\label{sec:inference}
+
+Evaluating the marginal likelihood in Eq.~\eqref{eq:ssm_lik} requires summing over all latent state trajectories, which grow combinatorially with generations. This cannot be performed analytically or by enumeration. We therefore perform posterior sampling using particle marginal Metropolis--Hastings (PMMH)\supercite{Andrieu2009,Andrieu2010}, estimating the likelihood at candidate parameter vectors via sequential Monte Carlo (particle filtering).
+
+\subsection{Particle Filtering and Marginal Likelihood Estimation}
+For a single cage (suppressing index $c$, with the convention $p_\theta(x_1 \mid x_{1:0}) = p_\theta(x_1)$), the marginal likelihood factorizes by the chain rule into a product of one-step predictive probabilities:
+\begin{equation}\label{eq:likelihood_chain}
+  p_\theta(x_{1:T}) = \prod_{t=1}^{T} p_\theta(x_t \mid x_{1:t-1}).
+\end{equation}
+Because observations do not uniquely determine latent genotype counts, computing the one-step predictive probability and updated filtering distribution at generation $t$ requires averaging over the generation-$t-1$ filtering distribution $F_{t-1}(z) = \Pr\nolimits_\theta(Z_{t-1} = z \mid x_{1:t-1})$:
+\begin{equation}\label{eq:filter_recursion}
+  \begin{aligned}
+  p_\theta(x_t \mid x_{1:t-1})
+  &= \sum_{z_{t-1}} F_{t-1}(z_{t-1}) \sum_{z_t} f_\theta(z_t \mid z_{t-1})\, g_\theta(x_t \mid z_t), \\
+  F_t(z_t)
+  &\propto \sum_{z_{t-1}} F_{t-1}(z_{t-1})\, f_\theta(z_t \mid z_{t-1})\, g_\theta(x_t \mid z_t).
+  \end{aligned}
+\end{equation}
+
+When the latent state space is too large for exact summation, a particle filter (sequential importance resampling, SIR) approximates this recursion using $P$ weighted samples (particles)\supercite{Gordon1993,Doucet2000}. Following resampling at generation $t-1$, we have $P$ equally weighted particles $\{\bar z_{t-1}^{(i)}\}_{i=1}^{P}$ approximating $F_{t-1}$ (initialized at $t=1$ with $\bar z_0^{(i)} = z_0$). At generation $t$, candidate states $z_t^{(i)}$ are drawn from a proposal distribution $q_t(\cdot \mid \bar z_{t-1}^{(i)}, x_t)$ and assigned incremental importance weights
+\begin{equation}\label{eq:general_weight}
+  W_t^{(i)} = \frac{f_\theta\!\left(z_t^{(i)} \mid \bar z_{t-1}^{(i)}\right)\, g_\theta\!\left(x_t \mid z_t^{(i)}\right)}{q_t\!\left(z_t^{(i)} \mid \bar z_{t-1}^{(i)}, x_t\right)}.
+\end{equation}
+Provided $q_t > 0$ wherever $f_\theta g_\theta > 0$, Eq.~\eqref{eq:filter_recursion} can be rewritten as an expectation under the joint distribution $F_{t-1}(z_{t-1})\,q_t(z_t \mid z_{t-1}, x_t)$:
+\begin{equation}\label{eq:is_expectation}
+  \begin{aligned}
+  p_\theta(x_t \mid x_{1:t-1})
+  &= \sum_{z_{t-1}} F_{t-1}(z_{t-1}) \sum_{z_t} q_t(z_t \mid z_{t-1}, x_t)\,
+     \frac{f_\theta(z_t \mid z_{t-1})\, g_\theta(x_t \mid z_t)}{q_t(z_t \mid z_{t-1}, x_t)} \\
+  &= \E_{F_{t-1} q_t}[W_t].
+  \end{aligned}
+\end{equation}
+Because $\{(\bar z_{t-1}^{(i)}, z_t^{(i)})\}_{i=1}^{P}$ are approximately distributed according to $F_{t-1} q_t$, the generation-$t$ average weight estimates the one-step predictive probability, while the normalized weights approximate the updated filtering distribution:
+\begin{equation}\label{eq:filter_approx}
+  \begin{aligned}
+  \widehat p_\theta(x_t \mid x_{1:t-1}) &= \frac{1}{P}\sum_{i=1}^{P} W_t^{(i)}, \\
+  F_t(z) &\approx \sum_{i=1}^{P} \omega_t^{(i)}\,\1\!\left\{z_t^{(i)} = z\right\},
+  \qquad \omega_t^{(i)} = \frac{W_t^{(i)}}{\sum_{j=1}^{P} W_t^{(j)}}.
+  \end{aligned}
+\end{equation}
+To prevent weight degeneracy across generations, particles are systematically resampled\supercite{Kitagawa1996} according to $\{\omega_t^{(i)}\}$ at each generation (so each particle's expected number of replicates is proportional to its weight), yielding equally weighted particles $\{\bar z_t^{(i)}\}_{i=1}^{P}$ for the next generation.
+
+Substituting the per-generation average weights into Eq.~\eqref{eq:likelihood_chain} yields a non-negative unbiased estimator of the single-cage marginal likelihood\supercite{DelMoral2004,Pitt2012}. By conditional independence across cages, multiplying the six cage estimators provides an unbiased estimator of the joint marginal likelihood in Eq.~\eqref{eq:ssm_lik}:
+\begin{equation}\label{eq:pf_likelihood}
+  \widehat L = \prod_{c=1}^{6}\prod_{t=1}^{T}\left(\frac{1}{P_c}\sum_{i=1}^{P_c} W_{c,t}^{(i)}\right),
+  \qquad \E[\widehat L \mid \theta] = L(x \mid \theta).
+\end{equation}
+Here, $P_c$ denotes the number of particles used for cage $c$.
+
+To distinguish the latent-state proposal $q_t$ from the parameter proposal used in PMMH, the latter is denoted $q_{\mathrm{prop}}$ below.
+
+Any proposal $q_t$ covering the target support preserves unbiasedness of $\widehat L$, but the choice of $q_t$ governs the Monte Carlo variance of $\widehat L$ and hence the mixing efficiency of PMMH\supercite{Pitt2012,Doucet2015}. Setting $q_t = f_\theta$ gives the bootstrap particle filter (where $W_t^{(i)} = g_\theta$), which ignores the current observation $x_t$ during propagation. When a single-generation transition decomposes into sequential random sub-steps, Eq.~\eqref{eq:general_weight} applies directly to the joint sampling of all intermediate variables: sub-steps retained from the original generative model cancel between numerator and denominator, leaving in the incremental weight only the importance ratios of the guided sub-steps.
+
+\subsection{Design of the Observation-Guided Proposal Distribution}
+Sampling directly from $f_\theta$ causes severe weight degeneracy in our setting: in generations with complete fluorescence scoring, $g_F$ (Eq.~\eqref{eq:fluo_cond}) requires both marginal fluorescence counts to match the observed counts simultaneously, causing the vast majority of unconditional draws to receive zero weight. Moreover, even when conditioning on fluorescence, stochastic variation in parental contributions can push the viable offspring distribution $\pi_{c,t}$ away from observed allele or carrier frequencies, concentrating weight on a few particles. We therefore incorporate the current observation $x_{c,t}$ into only two sub-steps of the single-generation transition---parental contributions $A_s$ and offspring genotype counts $\tilde z_{c,t}$---while leaving the remaining random steps ($K_s$, gamete sampling, and sex partitioning) identical to the original model.
+
+\paragraph{Exponential tilting of parental contributions.}
+For each particle and sex $s \in \{\mathrm{f}, \mathrm{m}\}$, let $(\hat p_C, \hat p_D, \hat p_I)$ denote the expected Cas9 carrier proportion, gRNA carrier proportion, and \RyRmut{} allele frequency under the fitness-weighted parental distribution $p_s$ (Eq.~\eqref{eq:parental}), and let $(p_{C,\mathrm{obs}}, p_{D,\mathrm{obs}}, p_{I,\mathrm{obs}})$ be the corresponding observed values at generation $t$. To steer parental draws toward the current observation, sampling probabilities of parents carrying an allele whose observed proportion exceeds parental expectation are gently upweighted (and downweighted otherwise). Defining $\logit_*(y) = \logit(\clip(y, 0.01, 0.99))$ and $\gamma = 0.35$, the tilting coefficients and tilted proposal probabilities are
+\begin{equation}\label{eq:tilt}
+  \begin{aligned}
+  \lambda_m &= \clip\!\left(\gamma\bigl[\logit_*(p_{m,\mathrm{obs}}) - \logit_*(\hat p_m)\bigr],\, -1.5,\, 1.5\right), \qquad m \in \{C, D, I\}, \\
+  q_{s,g} &\propto p_{s,g}\exp\!\left(\lambda_C\1(n_C>0) + \lambda_D\1(n_D>0) + \lambda_I n_I / 2\right),
+  \end{aligned}
+\end{equation}
+where $\lambda_I = 0$ in unsequenced generations and $n_C, n_D, n_I$ denote copy numbers of $\gene{C}$, $\gene{D}$, and $\gene{I}$ in genotype $g$. Drawing $A_s^{(i)} \sim \operatorname{Multinomial}(K_s, q_s)$ instead of $\operatorname{Multinomial}(K_s, p_s)$ contributes the importance weight ratio
+\begin{equation}\label{eq:parent_ratio}
+  R_A^{(i)} = \prod_{s \in \{\mathrm{f},\mathrm{m}\}} \prod_{g} \left(\frac{p_{s,g}}{q_{s,g}}\right)^{A_{s,g}^{(i)}}.
+\end{equation}
+Gamete sampling, maternal embryo conversion, and removal of $\gene{Y_R/Y_R}$ lethal homozygotes then proceed as in the original model to yield $\pi_{c,t}^{(i)}$.
+
+\paragraph{Fluorescence-conditioned offspring sampling.}
+Let $M_{\pi_{c,t}}(z)$ denote the generative offspring distribution defined by Eq.~\eqref{eq:sex_split}. To eliminate zero-weight particles from fluorescence mismatch, we draw $z_{c,t}$ directly from its exact conditional distribution given $\pi_{c,t}$ and the fluorescence observation $x_{c,t}^F$:
+\begin{equation}\label{eq:fluo_proposal}
+  \begin{aligned}
+  q_F\!\left(z \mid \pi_{c,t}, x_{c,t}^F\right)
+  &= \frac{M_{\pi_{c,t}}(z)\, g_F(x_{c,t}^F \mid z)}{\bar g_F(x_{c,t}^F \mid \pi_{c,t})}, \\
+  \bar g_F\!\left(x_{c,t}^F \mid \pi_{c,t}\right)
+  &= \sum_z M_{\pi_{c,t}}(z)\, g_F(x_{c,t}^F \mid z),
+  \end{aligned}
+\end{equation}
+where the normalizing constant $\bar g_F$ is the marginal probability of observing fluorescence counts $x_{c,t}^F$ given $\pi_{c,t}$. Let $\kappa(g) = ab$ ($a, b \in \{0, 1\}$ indicating negative/positive Cas9 and gRNA fluorescence, respectively) denote the joint fluorescence phenotype of genotype $g$, with class probability $\pi_{ab} = \sum_{g:\,\kappa(g)=ab} \pi_{c,t}(g)$. Summing over the unobserved double-positive count $k$ (and, when gRNA scoring is incomplete, the true cohort-wide gRNA-positive count $D_{\mathrm{full}} = D(z)$) gives $\bar g_F$:
+\begin{subequations}\label{eq:fluo_lik}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em,topsep=0.25em,parsep=0pt]
+\item Complete gRNA fluorescence scoring ($n_D=N$, so $D_{\mathrm{full}} = d_{\mathrm{obs}}$):
+\begin{equation}\label{eq:fluo-complete}
+  \bar g_F\!\left(x_{c,t}^{F} \mid \pi_{c,t}\right)
+  = \sum_{k=\max(0,\, c_{\mathrm{obs}}+d_{\mathrm{obs}}-N)}^{\min(c_{\mathrm{obs}},\, d_{\mathrm{obs}})}
+    \frac{N!\,\pi_{00}^{N-c_{\mathrm{obs}}-d_{\mathrm{obs}}+k}\pi_{10}^{c_{\mathrm{obs}}-k}\pi_{01}^{d_{\mathrm{obs}}-k}\pi_{11}^{k}}
+    {(N-c_{\mathrm{obs}}-d_{\mathrm{obs}}+k)!\,(c_{\mathrm{obs}}-k)!\,(d_{\mathrm{obs}}-k)!\,k!}.
+\end{equation}
+
+\item Incomplete gRNA fluorescence scoring ($n_D<N$, occurring in $\mathrm{drive}_1$ $\mathrm{G}_1$ at $234/237$ and $\mathrm{drive}_3$ $\mathrm{G}_3$ at $375/380$, with $m_{\mathrm{miss}} = N - n_D$ unscored adults):
+\begin{equation}\label{eq:fluo-missing}
+  \begin{aligned}
+  \bar g_F\!\left(x_{c,t}^{F} \mid \pi_{c,t}\right)
+  &= \sum_{D_{\mathrm{full}}=d_{\mathrm{obs}}}^{d_{\mathrm{obs}}+m_{\mathrm{miss}}}
+    \frac{\binom{D_{\mathrm{full}}}{d_{\mathrm{obs}}}\binom{N - D_{\mathrm{full}}}{n_D - d_{\mathrm{obs}}}}{\binom{N}{n_D}} \\
+  &\quad \times
+    \sum_{k=\max(0,\, c_{\mathrm{obs}}+D_{\mathrm{full}}-N)}^{\min(c_{\mathrm{obs}},\, D_{\mathrm{full}})}
+    \frac{N!\,\pi_{00}^{N-c_{\mathrm{obs}}-D_{\mathrm{full}}+k}\pi_{10}^{c_{\mathrm{obs}}-k}\pi_{01}^{D_{\mathrm{full}}-k}\pi_{11}^{k}}
+    {(N-c_{\mathrm{obs}}-D_{\mathrm{full}}+k)!\,(c_{\mathrm{obs}}-k)!\,(D_{\mathrm{full}}-k)!\,k!}.
+  \end{aligned}
+\end{equation}
+\end{enumerate}
+\end{subequations}
+To sample from Eq.~\eqref{eq:fluo_proposal}, we first draw $(D_{\mathrm{full}}^{(i)}, k^{(i)})$ proportionally to the terms in Eq.~\eqref{eq:fluo-complete} or~\eqref{eq:fluo-missing}, which fixes the four phenotype counts $C_{ab}^{(i)}$. Next, for each non-empty phenotype class $ab$, genotype counts are drawn from $\pi_{c,t}^{(i)}(\cdot \mid \kappa = ab)$. Finally, because fluorescence scoring does not distinguish sex, counts are split between females and males via the $1:1$ binomial draw in Eq.~\eqref{eq:sex_split} to obtain $z_{c,t}^{(i)}$.
+
+\paragraph{Single-step incremental weight.}
+Substituting the two-level guided proposal and the joint observation likelihood $g_\theta = g_F g_R$ (Eq.~\eqref{eq:obs_joint}) into Eq.~\eqref{eq:general_weight}, all unmodified sub-steps cancel, the parental step contributes $R_A^{(i)}$, and $M_{\pi_{c,t}^{(i)}} g_F$ cancels with Eq.~\eqref{eq:fluo_proposal} to leave $\bar g_F$. Together with the sequencing likelihood $g_R$, the incremental weight simplifies to
+\begin{equation}\label{eq:pf_weight}
+  W_{c,t}^{(i)} = R_A^{(i)}\, \bar g_F\!\left(x_{c,t}^{F} \mid \pi_{c,t}^{(i)}\right)\, g_R\!\left(x_{c,t}^{R} \mid z_{c,t}^{(i)}\right),
+\end{equation}
+which enters Eq.~\eqref{eq:pf_likelihood} to produce the unbiased likelihood estimate $\widehat L$ used in PMMH.
+
+\subsection{Sampling from the Parameter Posterior Distribution}
+Given a prior distribution $p(\theta)$ and likelihood $L(x \mid \theta)$, Bayesian inference targets the posterior distribution $p(\theta \mid x) \propto p(\theta)\,L(x \mid \theta)$, whose normalizing constant is typically intractable. The Metropolis--Hastings (MH) algorithm constructs a Markov chain with stationary distribution $p(\theta \mid x)$ without requiring this normalizing constant. From the current state $\theta$, a candidate $\theta'$ is drawn from a proposal kernel $q_{\mathrm{prop}}(\cdot \mid \theta)$ and accepted with probability
+\begin{equation}\label{eq:mh_acc}
+  \alpha = \min\!\left\{1,\; \frac{p(\theta')\,L(x \mid \theta')\,q_{\mathrm{prop}}(\theta \mid \theta')}{p(\theta)\,L(x \mid \theta)\,q_{\mathrm{prop}}(\theta' \mid \theta)}\right\},
+\end{equation}
+or else the chain remains at $\theta$. This rule satisfies detailed balance with respect to $p(\theta \mid x)$.
+
+Because the exact likelihood $L(x \mid \theta)$ is intractable here, pseudo-marginal MCMC and PMMH theory\supercite{Andrieu2009,Andrieu2010} establish that replacing $L(x \mid \theta)$ in Eq.~\eqref{eq:mh_acc} with the non-negative unbiased particle-filter estimate $\widehat L$---while retaining the previously computed $\widehat L$ whenever a proposal is rejected---yields a Markov chain whose marginal stationary distribution for $\theta$ remains exact at $p(\theta \mid x)$.
+
+\paragraph{Prior distributions and parameter transformations.}
+All parameters are assigned independent priors (Table~\ref{tab:fixed_params}). Each positive ratio parameter $\theta_j$ is assigned a bounded log-uniform prior on $[l,u]$, $p(\theta_j) = [\theta_j\log(u/l)]^{-1}\1_{[l,u]}(\theta_j)$, while the embryo resistance probabilities $e_D, e_Y$ receive $\mathrm{Uniform}(0,1)$ priors. Sampling is performed in transformed coordinates $\phi$: ratio parameters are log-transformed via $\phi_j = \log\theta_j$ (giving a uniform prior on $[\log l,\log u]$), and embryo conversion probabilities $e \in \{e_D, e_Y\}$ are logit-transformed via $\phi_j = \logit(e)$, with Jacobian factor yielding $p_{\phi_j}(\phi_j) = e(1-e)$. The transformed joint prior density is $p_\phi(\phi) = \prod_{j=1}^{d} p_{\phi_j}(\phi_j)$, where $d$ is the number of estimated parameters.
+
+\paragraph{Parameter proposals.}
+Before production sampling, an independent pilot run is used to estimate the posterior mean $\mu$ and regularized covariance $\Sigma$; both are held fixed during production chains (with pilot draws discarded) to preserve time-homogeneous ergodicity. The proposal kernel $q_{\mathrm{prop}}$ in transformed coordinates $\phi$ is a fixed mixture of three components: $60\%$ single-coordinate Student-$t_7$ proposals with locations and scales given by the conditional means and standard deviations of $\mathcal{N}(\mu, 1.5\,\Sigma)$, $20\%$ global independent Student-$t_7(\mu, 1.5\,\Sigma)$ proposals, and $20\%$ symmetric multivariate Gaussian random-walk proposals with covariance $(2.38^2 / d)\Sigma$\supercite{Roberts2001}. When a single-coordinate move updates only $f_C$, $e_D$, or $e_Y$---parameters on which control cages lacking Cas9 do not depend---only the three drive cages are re-evaluated while the control-cage likelihood estimates are kept unchanged, reducing computational cost and Monte Carlo noise.
+
+\paragraph{Particle number calibration.}
+Pilot calibration of the cage-specific particle counts $P_c$ targeted a Monte Carlo variance of at most 3 for the joint log-likelihood estimate $\log \widehat L$ at representative fixed values of $\theta$. The counts used for PMMH (drive cages 1--3, then control cages 1--3) were $(1024, 8192, 8192, 256, 1024, 512)$ for Simple, $(512, 8192, 4096, 128, 1024, 512)$ for $\mathrm{G}_0$-separate, $(1024, 4096, 4096, 256, 1024, 512)$ for Bdom, and $(1024, 8192, 8192, 512, 1024, 512)$ for $\mathrm{G}_0$+Bdom.
+
+\paragraph{Multi-chain sampling and convergence diagnostics.}
+Three independent chains are run for each model. After discarding burn-in, 30,000 posterior draws per chain are retained for Simple and Bdom, and 60,000 per chain for $\mathrm{G}_0$-separate and $\mathrm{G}_0$+Bdom. Convergence is assessed on the physical parameter scale via rank-normalized, folded split-$\Rhat$ as well as bulk and tail effective sample sizes ($\ESS$)\supercite{Vehtari2021,Geyer1992}, with diagnostic thresholds of 1.01 for $\Rhat$ and 1,000 for both bulk and tail $\ESS$. Parameter estimates are summarized by posterior medians and $95\%$ equal-tailed credible intervals.
+
+All four models met the primary convergence criteria. Across all estimated parameters and models, the maximum $\Rhat$ was 1.0065, and the minimum bulk and tail $\ESS$ were 1,451.7 and 1,241.7, respectively. To assess sensitivity to the choice of burn-in, convergence diagnostics were recalculated after discarding an additional 2,000 or 5,000 draws per chain. All diagnostic criteria remained satisfied except for the minimum tail $\ESS$ of Bdom, which decreased to 973.5 after discarding 5,000 additional draws (Supplementary Table~7).
+
+\section{Model Comparison}\label{sec:comparison}
+
+\subsection{Four Candidate Models}
+Across the cage experiments, genetic elements introduced by the released strain rose markedly in early generations---especially during the $\mathrm{G}_0 \to \mathrm{G}_1$ transition--- that could not be explained based on the known drive inheritance rates. Indeed, such an increase was also seen in control cages lacking gene drive and at the unlinked $\gene{C}$ locus. This early surge could arise from two mechanisms distinct from persistent selection on the tracked alleles: a non-heritable reproductive advantage restricted to the initially released generation (which could be caused by minor differences in rearing conditions, even with identical rearing protocols) or a heritable genetic-background advantage of the release strain over the wild-type reference strain (note that the release strain starts in a drive heterozygous hybrid state with the reference strain and the original drive strain). To disentangle these hypotheses and obtain unbiased fitness estimates, we constructed four candidate models within a unified framework.
+
+\paragraph{Parameterization of parental reproductive weights.}
+Let $n_C(g), n_D(g), n_I(g) \in \{0, 1, 2\}$ denote the copy numbers of $\gene{C}$, $\gene{D}$, and $\gene{I}$ in genotype $g$, with corresponding per-copy relative reproductive fitness parameters $f_C, f_D, f_I > 0$ (both wild-type alleles and $\gene{G_R}$ are assigned neutral baseline weight $1$, whereas $\gene{Y_R/Y_R}$ homozygotes are completely lethal at the zygote stage).
+
+To represent heritable strain-background differences, background-effect models introduce a hypothetical autosomal locus $\gene{B}/\gene{b}$ that undergoes Mendelian inheritance and segregates independently of the three tracked loci. Let $\beta \in \{0, 1, 2\}$ denote the copy number of $\gene{B}$; initially released parents are heterozygous $\gene{Bb}$ and wild-type founders are $\gene{bb}$, with a dominant background factor $b(\beta) = 1 + (b - 1)\1(\beta > 0)$ (and $b(\beta) \equiv 1$ in models without background effects). To represent non-heritable first-generation differences, $\mathrm{G}_0$-effect models introduce a multiplier $a$ shared across sexes and all six cages that acts solely on released parents ($\gene{D}$ carriers) during $\mathrm{G}_0 \to \mathrm{G}_1$ and is not inherited by progeny. Accordingly, the parental reproductive weight in parental generation $\tau \in \{0, \dots, T-1\}$ is parameterized jointly as
+\begin{equation}\label{eq:fitness}
+  w_{\tau}(g) = f_C^{n_C(g)} f_D^{n_D(g)} f_I^{n_I(g)}\, b(\beta)\, a^{\1(\tau=0)\,\1(n_D(g) > 0)}.
+\end{equation}
+
+\paragraph{Comparison of the four models.}
+The four models share six baseline parameters, $\theta_0=(f_C,\allowbreak f_D,\allowbreak f_I,\allowbreak \rho,\allowbreak e_D,\allowbreak e_Y)$, forming a $2 \times 2$ design according to whether $a$ and $b$ are estimated:
+\begin{enumerate}[leftmargin=2em,itemsep=0.15em,topsep=0.25em,parsep=0pt]
+  \item \textbf{Simple}: fixes $a = 1$ with no background locus; estimates $\theta_0$.
+  \item \textbf{\boldmath $\mathrm{G}_0$-separate}: estimates $(\theta_0, a)$ without a background locus.
+  \item \textbf{Bdom}: fixes $a = 1$ and estimates $(\theta_0, b)$ with the dominant background locus.
+  \item \textbf{\boldmath $\mathrm{G}_0+\mathrm{Bdom}$}: jointly estimates $(\theta_0, a, b)$.
+\end{enumerate}
+Fixed genetic constants and independent parameter priors are summarized in Table~\ref{tab:fixed_params}.
+
+\begin{table}[htb]
+  \centering
+  \caption{Fixed genetic parameters and independent prior distributions used across candidate models.}\label{tab:fixed_params}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Parameter or process & Symbol & Fixed value or prior & Basis and biological interpretation \\
+    \midrule
+    gRNA--\gene{RyR} recombination & $r_{\mathrm{f}},\,r_{\mathrm{m}}$ & $0.3532$ (female); $0$ (male) & Kosambi conversion of the $d=44$~cM chromosome~2 linkage distance (no recombination in \textit{Drosophila} males) \\
+    Germline cleavage rate & $p_{\mathrm{cut}}$ & $1$ (if $n_C > 0$ and $n_D > 0$) & Wild-type target cleavage probability in gametes of active parents \\
+    gRNA HDR efficiency & $h_{G,\mathrm{f}},\,h_{G,\mathrm{m}}$ & $0.6305$ (female); $0.4271$ (male) & Measured from single-generation transmission crosses \\
+    \gene{RyR} HDR efficiency & $h_Y$ & $36/43 \approx 0.8372$ & Female sequencing conversion rate applied to both sexes \\
+    Lethal \& neutral assumptions & $w_{\gene{Y_R/Y_R}},\,w_{\gene{G_R}}$ & $w_{\gene{Y_R/Y_R}} = 0$, $w_{\gene{G_R}} = 1$ & Recessive lethality of $\gene{Y_R/Y_R}$ and neutrality of $\gene{G_R}$ \\
+    Per-copy relative fitness & $f_C,\,f_D,\,f_I$ & $\mathrm{log\text{-}Uniform}(0.25,\,4.0)$ & Multiplicative parental weights for Cas9, gRNA, and \RyRmut{} \\
+    Parental contribution scale & $\rho$ & $\mathrm{log\text{-}Uniform}(0.01,\,5.0)$ & Ratio of multinomial parental draws to census size \\
+    Embryo resistance rate & $e_D,\,e_Y$ & $\mathrm{Uniform}(0,\,1)$ & Maternal-effect conversion $\gene{G_{WT}}\to\gene{G_R}$ and $\gene{Y_{WT}}\to\gene{Y_R}$ in active females' progeny \\
+    $\mathrm{G}_0$ release multiplier & $a$ & $\mathrm{log\text{-}Uniform}(0.25,\,40.0)$ & Non-heritable multiplier acting solely on $\mathrm{G}_0 \to \mathrm{G}_1$ released parents \\
+    Dominant background fitness & $b$ & $\mathrm{log\text{-}Uniform}(0.25,\,10.0)$ & Heritable dominant weight for carriers of background allele $\gene{B}$ ($\beta \ge 1$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Model Comparison Using Bayes Factors}
+\paragraph{Bayes factors.}
+Within a Bayesian framework, the relative support provided by the data for model $\mathcal M$ compared with the baseline Simple model is quantified by the Bayes factor\supercite{Kass1995}, defined as the ratio of their marginal likelihoods (evidences):
+\begin{equation}\label{eq:bayes_factor}
+  \BF_{\mathcal M,\mathrm{Simple}} = \frac{\mathcal Z_{\mathcal M}}{\mathcal Z_{\mathrm{Simple}}},
+  \qquad
+  \mathcal Z_{\mathcal M} = \int p(\theta)\,L(x \mid \theta)\,\mathrm d\theta
+  = \int p_\phi(\phi)\,L(x \mid \theta(\phi))\,\mathrm d\phi.
+\end{equation}
+Under the specified priors, $\BF_{\mathcal M,\mathrm{Simple}} > 1$ favors model $\mathcal M$ over Simple, whereas values below $1$ favor Simple. Whereas Eq.~\eqref{eq:ssm_lik} integrates out only the latent states at fixed parameters, $\mathcal Z_{\mathcal M}$ also integrates the likelihood over the parameter prior---equaling the posterior normalizing constant (since $p_\phi(\phi)$ incorporates the Jacobian, integration over $\phi$ is identical to that over $\theta$). Because $\mathcal Z_{\mathcal M}$ cancels in the MH acceptance ratio (Eq.~\eqref{eq:mh_acc}), it must be estimated separately from the PMMH output.
+
+\paragraph{Truncated harmonic mean estimator (THAMES).}
+Under an exact likelihood, the posterior density is $\pi(\phi) = p_\phi(\phi)\,L(x \mid \theta(\phi)) / \mathcal Z_{\mathcal M}$; by the reciprocal identity\supercite{Gelfand1994}, any auxiliary density $h(\phi)$ integrating to $1$ over the posterior support satisfies
+\begin{equation}\label{eq:gd_identity}
+  \E_\pi\!\left[\frac{h(\phi)}{p_\phi(\phi)\,L(x \mid \theta(\phi))}\right]
+  = \int \frac{h(\phi)}{p_\phi(\phi)\,L(x \mid \theta(\phi))} \cdot
+    \frac{p_\phi(\phi)\,L(x \mid \theta(\phi))}{\mathcal Z_{\mathcal M}}\,\mathrm d\phi
+  = \frac{1}{\mathcal Z_{\mathcal M}}.
+\end{equation}
+Choosing $h(\phi) = p_\phi(\phi)$ recovers the classical harmonic mean estimator $\E_\pi[1/L] = 1/\mathcal Z_{\mathcal M}$, which suffers from unbounded variance due to occasional tail draws with tiny likelihoods. The truncated harmonic mean estimator (THAMES)\supercite{Metodiev2025} resolves this instability by choosing $h(\phi) = V_{E_r}^{-1}\1_{E_r}(\phi)$ to be uniform on a high-density posterior Mahalanobis ellipsoid:
+\begin{equation}\label{eq:ellipsoid}
+  E_r = \left\{\phi \in \mathbb{R}^d : (\phi - \hat\mu)^\top \widehat\Sigma^{-1} (\phi - \hat\mu) \le r^2\right\},
+\end{equation}
+where $\hat\mu$ and $\widehat\Sigma$ are the posterior sample mean and covariance, $r$ is the Mahalanobis radius, and the ellipsoid volume $V_{E_r}$ is available in closed form. Setting $h(\phi) = 0$ outside $E_r$ truncates tail samples and stabilizes the reciprocal expectation.
+
+Extending this identity to PMMH replaces the exact likelihood with the unbiased particle-filter estimate $\widehat L$. Letting $m_\phi$ denote the conditional distribution of $\widehat L$ given $\phi$, PMMH targets the extended joint stationary distribution $\widetilde\pi(\phi, \widehat L) = \mathcal Z_{\mathcal M}^{-1}\,p_\phi(\phi)\,\widehat L\,m_\phi(\widehat L)$ (whose normalizing constant remains $\mathcal Z_{\mathcal M}$ by unbiasedness of $\widehat L$). Because $\widetilde\pi$ is supported exclusively on the positive-density region $\{p_\phi(\phi)\widehat L > 0\}$, taking the expectation of $h(\phi)/[p_\phi(\phi)\widehat L]$ restricts integration to that region and cancels $p_\phi(\phi)\,\widehat L$ directly:
+\begin{equation}\label{eq:thames_deriv}
+  \begin{aligned}
+  \E_{\widetilde\pi}\!\left[\frac{h(\phi)}{p_\phi(\phi)\,\widehat L}\right]
+  &= \iint_{\{p_\phi(\phi)\widehat L > 0\}}
+     \frac{h(\phi)}{p_\phi(\phi)\,\widehat L} \cdot
+     \frac{p_\phi(\phi)\,\widehat L\,m_\phi(\widehat L)}{\mathcal Z_{\mathcal M}}\,\mathrm d\widehat L\,\mathrm d\phi \\
+  &= \frac{1}{\mathcal Z_{\mathcal M}} \int h(\phi)\,P\!\left(p_\phi(\phi)\widehat L > 0 \mid \phi\right)\mathrm d\phi
+   = \frac{A}{\mathcal Z_{\mathcal M}},
+  \end{aligned}
+\end{equation}
+where $A$ is the fraction of the ellipsoid $E_r$ falling inside the positive-density support (whenever $E_r$ extends past the bounded prior support or the particle filter yields zero likelihood, $A < 1$, making this support correction essential to avoid overestimating $\mathcal Z_{\mathcal M}$). Substituting $h(\phi) = V_{E_r}^{-1}\1_{E_r}(\phi)$ and replacing the expectation with the sample mean yields the estimator
+\begin{equation}\label{eq:thames}
+  \widehat{\mathcal Z}_{\mathcal M}
+  = \frac{\widehat A\,V_{E_r}}{\dfrac{1}{S}\sum_{j=1}^{S}\dfrac{\1_{E_r}(\phi_j)}{p_\phi(\phi_j)\,\widehat L_j}}.
+\end{equation}
+Here, the numerator $\widehat A\,V_{E_r}$ represents the effective volume of $E_r$ within the positive-density support, while the denominator is the truncated reciprocal average over all $S$ post-burn-in PMMH states $\{(\phi_j,\widehat L_j)\}$ (draws outside $E_r$ contribute $0$ to the sum while still counting toward $S$). Because the cancellation relies on sampling from $\widetilde\pi$, all rejected duplicate states are retained, and the stored $\widehat L_j$ values are used directly without re-running the particle filter.
+
+To prevent selection bias from fitting the ellipsoid and evaluating the denominator on the same draws, we employ two-fold cross-fitting. Post-burn-in chains are split into early and late halves separated by a buffer gap to reduce autocorrelation. One half estimates $(\hat\mu, \widehat\Sigma)$ and defines $E_r$ with radius $r = \sqrt{d+1}$, and the other half evaluates the denominator of Eq.~\eqref{eq:thames}. Independent uniform draws inside $E_r$ are passed through fresh particle-filter runs to estimate $\widehat A$. Reversing the two halves yields two fold-level estimates, and their log marginal likelihoods are averaged.
+
+\paragraph{Forward-simulation trajectory comparison.}
+Alongside Bayes factors, we qualitatively assessed model adequacy by fixing all parameters of the Simple and Bdom models at their marginal posterior medians and simulating 20 unconditional stochastic trajectories per cage from $\mathrm{G}_0$ onward for visual comparison against observed generational trajectories. Spread across simulated curves reflects intrinsic demographic and genetic stochasticity rather than parameter uncertainty.
+
+\section*{Code Availability}\markboth{Code Availability}{Code Availability}\addcontentsline{toc}{section}{Code Availability}
+All Python code implementing the population-genetic state-space models (Simple, $\mathrm{G}_0$-separate, Bdom, and $\mathrm{G}_0+\mathrm{Bdom}$), observation-guided particle filtering, PMMH posterior sampling, support-corrected THAMES marginal likelihood estimation, and forward stochastic simulations, together with the cage observation inputs and scripts to reproduce all analyses, is publicly available on GitHub at \url{https://github.com/Champer-Lab/ryr-cage-inference}.
+
+\par\endgroup
+\printbibliography[title={References}]
+
+\end{document}

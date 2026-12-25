@@ -12,6 +12,22 @@ historical auxiliary evidence draws. `python reproduce.py` rebuilds tables and
 figures from the archived inputs in about half a minute; the outputs
 themselves are generated, not committed.
 
+## Supplementary Methods
+
+[Read the PDF](supplementary_methods/main.pdf) · [LaTeX source](supplementary_methods/main.tex) · [Bibliography](supplementary_methods/references.bib)
+
+To compile the document independently of the analysis, use a TeX distribution
+with XeLaTeX, latexmk, Biber and the `biblatex-nature` style. From the repository
+root, run:
+
+```bash
+cd supplementary_methods
+latexmk -norc -r .latexmkrc -xelatex -outdir=build -Werror main.tex
+```
+
+The rebuilt PDF is `supplementary_methods/build/main.pdf`. The published PDF
+and the archived analysis inputs are left unchanged.
+
 ## Quick start
 
 ```bash
